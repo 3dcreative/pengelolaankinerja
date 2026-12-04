@@ -516,22 +516,24 @@
     }
 
     .print-header .kop-instansi {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 1.45rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 0;
+      letter-spacing: 0.8px;
+      margin: 0 0 4px;
+      color: #0f172a;
     }
 
     .print-header h2 {
-      margin: 4px 0 2px;
-      font-size: 1.2rem;
-      font-weight: 800;
+      margin: 2px 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
     .print-header p {
       margin: 2px 0 0;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
@@ -539,12 +541,23 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 28px;
-      margin-top: 34px;
+      margin-top: 28px;
       text-align: center;
     }
 
     .sig-space {
-      height: 72px;
+      height: 68px;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 2px;
+    }
+
+    .sig-nip {
+      font-size: 0.85rem;
+      color: #0f172a;
     }
 
     /* Footer Identitas Pengembang di Setiap Halaman */
@@ -867,6 +880,17 @@
 
         <div id="principalSelectedSummary" class="metrics"></div>
 
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="principalSignerName">Nama Kepala Sekolah (untuk Berkas Cetak)</label>
+            <input type="text" id="principalSignerName" placeholder="Contoh: Nama Kepala Sekolah, S.Pd., M.Pd." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="principalSignerNip">NIP Kepala Sekolah (untuk Berkas Cetak)</label>
+            <input type="text" id="principalSignerNip" placeholder="Contoh: 19701231 199504 1 002" />
+          </div>
+        </div>
+
         <form id="principalReviewForm" class="card" style="background: var(--surface-subtle); margin-top: 10px;">
           <h3 class="card-title" style="font-size:1rem;">Beri Tanggapan &amp; Skor Tahap</h3>
           <div class="form-group">
@@ -941,12 +965,46 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwnx6oVkqSCO5vtbM2cK5rv-Z7C363_8ZxXa6QMYbrGAVIv_6xs3DM0y6rYA2hiQWmPA/exec";
     const SCHOOL_NAME = "SD Negeri 17 Dauh Puri";
     const DEVELOPER_NAME = "3D Creative";
+    const DEFAULT_PRINCIPAL_NAME = "Kepala SD Negeri 17 Dauh Puri";
+    const DEFAULT_PRINCIPAL_NIP = "-";
 
     const STATE = {
       user: null,
       dashboard: null,
-      selectedTeacherEmail: ""
+      selectedTeacherEmail: "",
+      principalName: localStorage.getItem("sdn17_kepsek_name") || DEFAULT_PRINCIPAL_NAME,
+      principalNip: localStorage.getItem("sdn17_kepsek_nip") || DEFAULT_PRINCIPAL_NIP
     };
+
+    function getPrincipalIdentity() {
+      const nameInput = document.getElementById("principalSignerName");
+      const nipInput = document.getElementById("principalSignerNip");
+      const nameVal = (nameInput && nameInput.value.trim()) || STATE.principalName || DEFAULT_PRINCIPAL_NAME;
+      const nipVal = (nipInput && nipInput.value.trim()) || STATE.principalNip || DEFAULT_PRINCIPAL_NIP;
+      return { name: nameVal, nip: nipVal };
+    }
+
+    function bindPrincipalSignerInputs() {
+      const nameInput = document.getElementById("principalSignerName");
+      const nipInput = document.getElementById("principalSignerNip");
+      if (!nameInput || !nipInput) return;
+
+      nameInput.value = STATE.principalName === DEFAULT_PRINCIPAL_NAME ? "" : STATE.principalName;
+      nipInput.value = STATE.principalNip === DEFAULT_PRINCIPAL_NIP ? "" : STATE.principalNip;
+
+      const onSignerChange = () => {
+        STATE.principalName = nameInput.value.trim() || DEFAULT_PRINCIPAL_NAME;
+        STATE.principalNip = nipInput.value.trim() || DEFAULT_PRINCIPAL_NIP;
+        localStorage.setItem("sdn17_kepsek_name", STATE.principalName);
+        localStorage.setItem("sdn17_kepsek_nip", STATE.principalNip);
+        const records = (STATE.dashboard && STATE.dashboard.records) || [];
+        const rec = records.find((r) => r.teacher_email === STATE.selectedTeacherEmail) || {};
+        document.getElementById("principalPrintArea").innerHTML = buildPrintableDocument(rec);
+      };
+
+      nameInput.addEventListener("input", onSignerChange);
+      nipInput.addEventListener("input", onSignerChange);
+    }
 
     function showAlert(message, type = "info") {
       const el = document.getElementById("globalAlert");
@@ -1362,6 +1420,7 @@
 
     // --- Dashboard Kepala Sekolah ---
     function renderPrincipalDashboard() {
+      bindPrincipalSignerInputs();
       const records = STATE.dashboard.records || [];
       const select = document.getElementById("selectTeacherRecord");
       select.innerHTML = "";
@@ -1572,6 +1631,7 @@
         r.final_score !== "" && r.final_score !== undefined ? r.final_score : "-";
       const predicateDisplay = r.predicate || "Belum Ditetapkan";
       const empTypeDisplay = r.employee_type || "Guru / Pegawai Kontrak";
+      const signer = getPrincipalIdentity();
 
       return `
         <div class="print-sheet">
@@ -1647,13 +1707,15 @@
               <div>Mengetahui,</div>
               <div><strong>Kepala ${escapeHtml(SCHOOL_NAME)}</strong></div>
               <div class="sig-space"></div>
-              <div><u>____________________________</u></div>
+              <div class="sig-name">${escapeHtml(signer.name)}</div>
+              <div class="sig-nip">NIP. ${escapeHtml(signer.nip)}</div>
             </div>
             <div>
               <div>Pegawai Kontrak yang Dinilai,</div>
-              <div><strong>${escapeHtml(r.teacher_name || "Pegawai Kontrak")}</strong></div>
+              <div><strong>${escapeHtml(empTypeDisplay)}</strong></div>
               <div class="sig-space"></div>
-              <div><u>____________________________</u></div>
+              <div class="sig-name">${escapeHtml(r.teacher_name || "Pegawai Kontrak")}</div>
+              <div class="sig-nip">${escapeHtml(r.subject_or_class || "")}</div>
             </div>
           </div>
         </div>
