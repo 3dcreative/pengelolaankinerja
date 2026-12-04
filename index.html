@@ -3,34 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SI-KINERJA KONTRAK | SD Negeri 17 Dauh Puri</title>
+  <title>Penilaian Kinerja Pegawai Kontrak - SD Negeri 17 Dauh Puri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================================
+       TEMA PENDIDIKAN INDONESIA - SD NEGERI 17 DAUH PURI
+       Pengembang: 3D Creative
+       ========================================================================= */
     :root {
-      --navy: #0f294a;
-      --navy-dark: #091a30;
-      --blue: #1d4ed8;
-      --blue-hover: #1e40af;
-      --blue-soft: #eff6ff;
-      --gold: #d97706;
-      --gold-soft: #fffbeb;
-      --bg: #f1f5f9;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-light: #e8f1f8;
+      --accent: #c89b2b;
+      --accent-soft: #fdf7e6;
+      --bg-page: #f3f6fa;
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
-      --text: #0f172a;
-      --text-muted: #475569;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
       --border: #cbd5e1;
-      --border-light: #e2e8f0;
       --success: #15803d;
-      --success-soft: #f0fdf4;
+      --success-bg: #dcfce7;
       --warning: #b45309;
-      --warning-soft: #fffbeb;
+      --warning-bg: #fef3c7;
       --danger: #b91c1c;
-      --danger-soft: #fef2f2;
+      --danger-bg: #fee2e2;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
       --radius: 12px;
-      --shadow: 0 6px 22px rgba(15, 41, 74, 0.06);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 44, 81, 0.08);
     }
 
     * {
@@ -39,27 +43,35 @@
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* Banner Identitas Sekolah & Aplikasi Gaya Pendidikan Indonesia */
-    .edu-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #1e3a8a 100%);
-      color: #ffffff;
-      border-bottom: 4px solid #f59e0b;
-      padding: 14px 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
-    }
-
-    .edu-header-inner {
-      max-width: 1120px;
+    .container {
+      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header Instansi */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #1967a8 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -67,122 +79,113 @@
       gap: 14px;
     }
 
-    .school-identity {
+    .brand-block {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
     .school-emblem {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       font-weight: 800;
       font-size: 0.95rem;
-      color: #fde68a;
       letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
-    .school-meta .school-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .school-kicker {
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       color: #fde68a;
-      margin-bottom: 2px;
+      font-weight: 700;
+      margin: 0 0 2px;
     }
 
-    .school-meta h1 {
+    .school-title {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      line-height: 1.25;
     }
 
-    .school-meta p {
-      margin: 2px 0 0;
-      font-size: 0.83rem;
-      color: #dbeafe;
+    .app-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
     }
 
-    .dev-chip {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .dev-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.76rem;
       color: #f8fafc;
-      padding: 6px 12px;
+    }
+
+    .period-badge {
+      background: var(--accent-soft);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .dev-chip strong {
-      color: #fde68a;
-    }
-
-    .container {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
-      flex: 1;
-    }
-
-    /* Bar Sesi Pengguna */
-    .session-bar {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
+    /* Alert / Notifikasi */
+    .alert {
       border-radius: var(--radius);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid transparent;
     }
 
-    .session-info {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .alert-info {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: #bae6fd;
     }
 
-    .badge-role {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 4px 11px;
-      border-radius: 999px;
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
     }
 
-    .badge-period {
-      background: var(--gold-soft);
+    .alert-warning {
+      background: var(--warning-bg);
       color: var(--warning);
-      border: 1px solid #fde68a;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
+      border-color: #fde68a;
     }
 
-    /* Cards & Layout */
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    /* Card */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border-light);
+      border: 1px solid #e2e8f0;
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
     }
 
@@ -190,7 +193,7 @@
       margin: 0 0 6px;
       font-size: 1.12rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--primary-dark);
     }
 
     .card-desc {
@@ -199,51 +202,72 @@
       color: var(--text-muted);
     }
 
-    .auth-wrapper {
-      max-width: 560px;
-      margin: 12px auto 8px;
+    /* Session Bar */
+    .session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    .session-user {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .session-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
-      border: 1px solid var(--border-light);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface-subtle);
-      color: var(--text-muted);
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .tab-btn:hover {
-      border-color: #93c5fd;
-      color: var(--navy);
-    }
-
     .tab-btn.active {
-      background: var(--navy);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--navy);
+      border-color: var(--primary);
     }
 
-    /* Forms */
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .form-group {
       margin-bottom: 14px;
     }
@@ -251,15 +275,13 @@
     label {
       display: block;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 6px;
-      color: var(--text);
+      color: var(--text-main);
     }
 
-    .hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .req {
+      color: var(--danger);
     }
 
     input[type="text"],
@@ -268,25 +290,32 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      font-size: 0.92rem;
       font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-main);
       background: #ffffff;
-      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    textarea {
-      min-height: 88px;
-      resize: vertical;
+    input[readonly] {
+      background: #f1f5f9;
+      color: #475569;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      outline: 3px solid rgba(29, 78, 216, 0.18);
-      border-color: var(--blue);
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
     }
 
     /* Buttons */
@@ -294,45 +323,36 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-    }
-
-    button.btn {
-      border: none;
-      border-radius: 9px;
+      justify-content: center;
+      gap: 7px;
       padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
+      transition: all 0.15s ease;
     }
 
-    button.btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button.btn:disabled {
+    .btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: var(--blue);
+      background: var(--primary);
       color: #ffffff;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--blue-hover);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #cbd5e1;
+      background: var(--primary-dark);
     }
 
     .btn-success {
@@ -344,139 +364,140 @@
       background: #166534;
     }
 
-    .btn-link {
-      background: transparent;
-      color: var(--blue);
-      padding: 6px 4px;
-      font-size: 0.86rem;
-      font-weight: 700;
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-muted {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .btn-muted:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .link-btn {
+      background: none;
       border: none;
+      padding: 0;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
       text-decoration: underline;
     }
 
-    /* Alert */
-    .alert {
-      padding: 12px 16px;
-      border-radius: 10px;
+    /* Stage Cards */
+    .stage-card {
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 18px;
       margin-bottom: 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
+      background: #ffffff;
     }
 
-    .alert.show {
-      display: block;
-    }
-
-    .alert-info {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
-    }
-
-    .alert-success {
-      background: var(--success-soft);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-
-    .alert-warning {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border: 1px solid #fde68a;
-    }
-
-    .alert-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    /* Stage Header & Status */
     .stage-header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
     .status-pill {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .st-locked {
-      background: #e2e8f0;
-      color: #475569;
+      background: #f1f5f9;
+      color: #64748b;
     }
 
-    .st-not_started,
     .st-draft {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border: 1px solid #fde68a;
+      background: var(--info-bg);
+      color: var(--info);
     }
 
     .st-submitted {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
+      background: var(--warning-bg);
+      color: var(--warning);
     }
 
     .st-approved {
-      background: var(--success-soft);
+      background: var(--success-bg);
       color: var(--success);
-      border: 1px solid #bbf7d0;
     }
 
     .feedback-box {
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 10px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--navy);
-      font-size: 0.89rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
     }
 
-    /* Summary Metrics */
-    .metrics {
+    /* Summary Grid */
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .metric-card {
+    @media (max-width: 820px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
       background: var(--surface-subtle);
-      border: 1px solid var(--border-light);
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 13px 15px;
+      padding: 13px;
     }
 
-    .metric-label {
+    .stat-label {
       font-size: 0.78rem;
-      font-weight: 600;
       color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
-    .metric-value {
+    .stat-value {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--navy);
-      margin-top: 3px;
+      color: var(--primary-dark);
     }
 
     /* Table */
     .table-wrap {
       overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-top: 10px;
     }
 
     table {
@@ -487,446 +508,522 @@
 
     th,
     td {
-      border-bottom: 1px solid var(--border-light);
-      padding: 10px 9px;
+      padding: 10px 12px;
       text-align: left;
+      border-bottom: 1px solid #e2e8f0;
       vertical-align: top;
     }
 
     th {
-      background: var(--surface-subtle);
+      background: #f1f5f9;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--primary-dark);
     }
 
-    /* Printable Document */
-    .print-sheet {
-      background: #ffffff;
-      border: 1px solid #94a3b8;
-      border-radius: 10px;
-      padding: 26px;
-      margin-top: 12px;
-    }
-
-    .print-header {
-      text-align: center;
-      border-bottom: 3px double #0f172a;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-
-    .print-header .kop-instansi {
-      font-size: 1.45rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin: 0 0 4px;
-      color: #0f172a;
-    }
-
-    .print-header h2 {
-      margin: 2px 0 4px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .print-header p {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .sig-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+    /* Footer */
+    .app-footer {
       margin-top: 28px;
-      text-align: center;
-    }
-
-    .sig-space {
-      height: 68px;
-    }
-
-    .sig-name {
-      font-weight: 700;
-      text-decoration: underline;
-      margin-bottom: 2px;
-    }
-
-    .sig-nip {
+      padding: 18px 16px;
+      background: #0f172a;
+      color: #cbd5e1;
       font-size: 0.85rem;
-      color: #0f172a;
     }
 
-    /* Footer Identitas Pengembang di Setiap Halaman */
-    .page-footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border-light);
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .page-footer strong {
-      color: var(--navy);
-    }
-
-    .hidden {
-      display: none !important;
+    /* =========================================================================
+       FORMAT CETAK BERKAS RESMI
+       ========================================================================= */
+    #printableArea {
+      display: none;
     }
 
     @media print {
       body {
         background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
       }
+
       .no-print,
-      .edu-header,
-      .page-footer {
+      .app-header,
+      .app-footer,
+      #alertBox,
+      #authSection,
+      #sessionBar,
+      #dashboardSection {
         display: none !important;
       }
-      .container {
-        max-width: 100%;
+
+      #printableArea {
+        display: block !important;
+        width: 100%;
         padding: 0;
+        margin: 0;
       }
-      .card,
+
       .print-sheet {
-        box-shadow: none;
-        border: none;
-        padding: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .print-header {
+        text-align: center;
+        border-bottom: 2.5px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .print-header .kop-instansi {
+        margin: 0 0 4px;
+        font-size: 17pt;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #000000;
+      }
+
+      .print-header h2 {
+        margin: 2px 0 4px;
+        font-size: 12pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #0f172a;
+      }
+
+      .print-header p {
+        margin: 0;
+        font-size: 9.5pt;
+        color: #334155;
+      }
+
+      .print-meta {
+        margin-bottom: 14px;
+        font-size: 10pt;
+        line-height: 1.5;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 9.5pt;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #334155;
+        padding: 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .print-table th {
+        background: #f1f5f9 !important;
+        color: #000000;
+      }
+
+      .signature-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        margin-top: 26px;
+        page-break-inside: avoid;
+      }
+
+      .signature-box {
+        width: 46%;
+        text-align: center;
+        font-size: 10pt;
+      }
+
+      .sig-role {
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .sig-instansi {
+        margin: 2px 0 0;
+        font-weight: 700;
+      }
+
+      .sig-line {
+        margin-top: 62px;
+        border-bottom: 1px solid #000000;
+        height: 1px;
+      }
+
+      .sig-name {
+        margin: 6px 0 0;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .sig-nip {
+        margin: 2px 0 0;
+        font-size: 9.5pt;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Header Identitas Sekolah & Aplikasi -->
-  <header class="edu-header">
-    <div class="edu-header-inner">
-      <div class="school-identity">
-        <div class="school-emblem" aria-hidden="true">SDN 17</div>
-        <div class="school-meta">
-          <span class="school-tag">Sistem Pengelolaan & Penilaian Kinerja Pegawai Kontrak</span>
-          <h1>SD Negeri 17 Dauh Puri</h1>
-          <p>Layanan Kinerja Terpadu Guru Kontrak &amp; Pegawai Kontrak</p>
+  <!-- Header Instansi -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="school-emblem">SDN 17</div>
+        <div>
+          <p class="school-kicker">Sistem Informasi Manajemen Pendidikan</p>
+          <h1 class="school-title">SD Negeri 17 Dauh Puri</h1>
+          <p class="app-subtitle">Pengelolaan &amp; Penilaian Kinerja Guru dan Pegawai Kontrak</p>
+          <div class="dev-tag">Dikembangkan oleh <strong>3D Creative</strong></div>
         </div>
       </div>
-      <div class="dev-chip">
-        Dikembangkan oleh <strong>3D Creative</strong>
-      </div>
+      <div class="period-badge" id="periodBadge">Periode: Semester Ganjil 2026/2027</div>
     </div>
   </header>
 
-  <div class="container">
-    <!-- Bar Sesi Aktif -->
-    <div id="sessionBar" class="session-bar hidden no-print">
-      <div class="session-info">
-        <span id="userInfoText" class="badge-role"></span>
-        <span id="periodBadge" class="badge-period">Periode: Semester Ganjil 2026/2027</span>
-      </div>
-      <div class="btn-row" style="margin-top:0;">
-        <button type="button" id="btnRefresh" class="btn btn-secondary">Muat Ulang</button>
-        <button type="button" id="btnLogout" class="btn btn-secondary">Keluar</button>
-      </div>
-    </div>
+  <main class="container">
+    <!-- Kotak Pesan -->
+    <div id="alertBox" class="alert hidden no-print" role="alert"></div>
 
-    <!-- Pesan Notifikasi Global -->
-    <div id="globalAlert" class="alert no-print" role="alert"></div>
+    <!-- Bagian Autentikasi: Login, Registrasi & Lupa Password -->
+    <section id="authSection" class="card no-print">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLoginBtn">Masuk (Login)</button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn">Daftar Akun Baru</button>
+        <button type="button" class="tab-btn" id="tabResetBtn">Lupa Password</button>
+      </div>
 
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 1: AUTENTIKASI (LOGIN, PENDAFTARAN, LUPA PASSWORD)             -->
-    <!-- ===================================================================== -->
-    <section id="authSection" class="auth-wrapper no-print">
-      <div class="card">
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-auth-tab="login">Login</button>
-          <button type="button" class="tab-btn" data-auth-tab="register">Daftar Pegawai Kontrak</button>
-          <button type="button" class="tab-btn" data-auth-tab="reset">Lupa Password</button>
+      <!-- Form Login -->
+      <form id="loginForm">
+        <h2 class="card-title">Masuk ke Sistem — SD Negeri 17 Dauh Puri</h2>
+        <p class="card-desc">
+          Gunakan email dan password yang telah terdaftar untuk mengakses pengelolaan kinerja atau penilaian kepala sekolah.
+        </p>
+        <div class="form-group">
+          <label for="loginEmail">Email Terdaftar <span class="req">*</span></label>
+          <input type="email" id="loginEmail" required placeholder="nama@sekolah.sch.id" />
         </div>
+        <div class="form-group">
+          <label for="loginPassword">Password <span class="req">*</span></label>
+          <input type="password" id="loginPassword" required placeholder="Masukkan password" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btnLogin">Masuk Aplikasi</button>
+          <button type="button" class="link-btn" id="goToResetLink">Lupa password? Ajukan reset</button>
+        </div>
+      </form>
 
-        <!-- Tab Login -->
-        <form id="loginForm">
-          <h2 class="card-title">Masuk Sistem Kinerja</h2>
-          <p class="card-desc">Gunakan email dan password yang telah terdaftar di SD Negeri 17 Dauh Puri.</p>
+      <!-- Form Registrasi -->
+      <form id="registerForm" class="hidden">
+        <h2 class="card-title">Pendaftaran Akun Guru &amp; Pegawai Kontrak</h2>
+        <p class="card-desc">
+          Lengkapi data berikut. Data pendaftaran otomatis tersinkron ke Google Sheets SD Negeri 17 Dauh Puri.
+        </p>
+        <div class="grid-2">
           <div class="form-group">
-            <label for="loginEmail">Email</label>
-            <input type="email" id="loginEmail" required placeholder="nama@sdn17dauhpurischool.sch.id" />
+            <label for="regFullName">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="regFullName" required placeholder="Contoh: I Made Budi, S.Pd." />
           </div>
           <div class="form-group">
-            <label for="loginPassword">Password</label>
-            <input type="password" id="loginPassword" required placeholder="Masukkan password" />
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnLoginSubmit">Login</button>
-            <button type="button" class="btn-link" id="goToResetLink">Lupa password?</button>
-          </div>
-        </form>
-
-        <!-- Tab Pendaftaran Guru & Pegawai Kontrak -->
-        <form id="registerForm" class="hidden">
-          <h2 class="card-title">Pendaftaran Guru &amp; Pegawai Kontrak</h2>
-          <p class="card-desc">Berlaku untuk guru kontrak maupun pegawai kontrak. Data otomatis tersinkron ke Google Sheets.</p>
-
-          <div class="form-group">
-            <label for="regEmployeeType">Kategori Pegawai Kontrak</label>
+            <label for="regEmployeeType">Kategori Pegawai Kontrak <span class="req">*</span></label>
             <select id="regEmployeeType" required>
               <option value="Guru Kontrak">Guru Kontrak</option>
-              <option value="Pegawai Kontrak">Pegawai Kontrak (Tenaga Kependidikan / Staf / Penunjang)</option>
+              <option value="Pegawai Kontrak">Pegawai Kontrak (Tenaga Kependidikan / Staf)</option>
             </select>
           </div>
+        </div>
 
+        <div class="grid-2">
           <div class="form-group">
-            <label for="regName">Nama Lengkap (beserta gelar bila ada)</label>
-            <input type="text" id="regName" required placeholder="Contoh: I Made Arya, S.Pd. / Ni Luh Sari" />
-          </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="regEmail">Email Aktif</label>
-              <input type="email" id="regEmail" required placeholder="nama@email.com" />
-            </div>
-            <div class="form-group">
-              <label for="regPassword">Password (minimal 6 karakter)</label>
-              <input type="password" id="regPassword" required minlength="6" placeholder="Buat password" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="regSubject">Mata Pelajaran / Kelas / Unit atau Jabatan Tugas</label>
-            <input type="text" id="regSubject" required placeholder="Contoh: Guru Kelas III / Tata Usaha / Operator / Kebersihan" />
-          </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="regPhone">Nomor HP / WhatsApp</label>
-              <input type="text" id="regPhone" placeholder="Contoh: 0812xxxxxxxx" />
-            </div>
-            <div class="form-group">
-              <label for="regPeriod">Periode Kontrak / Semester</label>
-              <input type="text" id="regPeriod" value="Semester Ganjil 2026/2027" required />
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnRegisterSubmit">Daftar Akun</button>
-          </div>
-        </form>
-
-        <!-- Tab Lupa Password -->
-        <form id="resetForm" class="hidden">
-          <h2 class="card-title">Permintaan Reset Password</h2>
-          <p class="card-desc">
-            Masukkan email terdaftar. Permintaan dicatat agar kepala sekolah/admin dapat menetapkan password baru.
-          </p>
-          <div class="form-group">
-            <label for="resetEmail">Email Terdaftar</label>
-            <input type="email" id="resetEmail" required placeholder="Masukkan email terdaftar" />
+            <label for="regEmail">Email Aktif <span class="req">*</span></label>
+            <input type="email" id="regEmail" required placeholder="contoh@gmail.com" />
           </div>
           <div class="form-group">
-            <label for="resetNotes">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="resetNotes" placeholder="Contoh: Lupa password setelah ganti perangkat" />
+            <label for="regPassword">Password (min. 6 karakter) <span class="req">*</span></label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Buat password akun" />
           </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnResetSubmit">Kirim Permintaan Reset</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="regSubjectOrClass">Mata Pelajaran / Kelas / Unit Tugas <span class="req">*</span></label>
+            <input type="text" id="regSubjectOrClass" required placeholder="Contoh: Guru Kelas IV / Operator / TU" />
           </div>
-        </form>
+          <div class="form-group">
+            <label for="regPhone">Nomor HP / WhatsApp</label>
+            <input type="text" id="regPhone" placeholder="Contoh: 0812xxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPeriod">Periode Penilaian Aktif</label>
+          <input type="text" id="regPeriod" value="Semester Ganjil 2026/2027" readonly />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-success" id="btnRegister">Daftar &amp; Sinkronkan</button>
+        </div>
+      </form>
+
+      <!-- Form Lupa Password -->
+      <form id="resetRequestForm" class="hidden">
+        <h2 class="card-title">Permintaan Reset Password</h2>
+        <p class="card-desc">
+          Masukkan email yang terdaftar. Permintaan akan dicatat ke Google Sheets agar diproses oleh Kepala Sekolah / Admin.
+        </p>
+        <div class="form-group">
+          <label for="resetEmail">Email Akun Terdaftar <span class="req">*</span></label>
+          <input type="email" id="resetEmail" required placeholder="Masukkan email akun Anda" />
+        </div>
+        <div class="form-group">
+          <label for="resetNotes">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="resetNotes" placeholder="Contoh: Lupa password sejak ganti HP" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btnRequestReset">Kirim Permintaan Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Bar Sesi Pengguna -->
+    <section id="sessionBar" class="session-bar hidden no-print">
+      <div>
+        <div class="session-user" id="userInfoText">-</div>
+        <div class="session-sub" id="userDetailText">SD Negeri 17 Dauh Puri</div>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-muted" id="btnRefreshData">Muat Ulang Data</button>
+        <button type="button" class="btn btn-outline" id="btnPrintDoc">Cetak Berkas Resmi</button>
+        <button type="button" class="btn btn-muted" id="btnLogout">Keluar</button>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 2: DASHBOARD GURU & PEGAWAI KONTRAK (3 TAHAP + LEMBAR CETAK)   -->
-    <!-- ===================================================================== -->
-    <section id="teacherDashboard" class="hidden">
-      <div class="card no-print">
-        <h2 class="card-title">Ringkasan Progres Kinerja Semester — SD Negeri 17 Dauh Puri</h2>
-        <p class="card-desc">
-          Pengerjaan dilakukan bertahap sesuai waktu berjalan. Tahap berikutnya terbuka setelah tahap sebelumnya disetujui kepala sekolah.
-        </p>
-
-        <div class="metrics">
-          <div class="metric-card">
-            <div class="metric-label">1. Perencanaan</div>
-            <div class="metric-value" id="tMetricPlan">-</div>
+    <!-- Area Dashboard Utama -->
+    <section id="dashboardSection" class="hidden no-print">
+      <!-- Dashboard Guru & Pegawai Kontrak -->
+      <div id="employeeDashboard" class="hidden">
+        <div class="card">
+          <h2 class="card-title">Ringkasan Kinerja Periode Berjalan</h2>
+          <p class="card-desc">
+            Isi 3 tahapan di bawah ini secara bertahap sesuai waktu berjalan selama satu semester. Setiap tahap akan ditinjau dan ditanggapi oleh Kepala Sekolah.
+          </p>
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div class="stat-label">Kategori &amp; Tugas</div>
+              <div class="stat-value" style="font-size:0.98rem;" id="empMetaSummary">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Progres Tahapan</div>
+              <div class="stat-value" id="empStageProgress">0 / 3 Tahap</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Nilai Akhir Sementara/Final</div>
+              <div class="stat-value" id="empFinalScore">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Predikat Kinerja</div>
+              <div class="stat-value" id="empPredicate">Belum Ditetapkan</div>
+            </div>
           </div>
-          <div class="metric-card">
-            <div class="metric-label">2. Pelaksanaan</div>
-            <div class="metric-value" id="tMetricExec">-</div>
+          <div id="empFinalNotesBox" class="feedback-box hidden">
+            <strong>Catatan Penutup / Tindak Lanjut Kepala Sekolah:</strong>
+            <div id="empFinalNotesText" style="margin-top:4px;"></div>
           </div>
-          <div class="metric-card">
-            <div class="metric-label">3. Evaluasi &amp; Tindak Lanjut</div>
-            <div class="metric-value" id="tMetricEval">-</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">Nilai Akhir &amp; Predikat</div>
-            <div class="metric-value" id="tMetricFinal">-</div>
-          </div>
-        </div>
-
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-teacher-tab="stage-plan">1. Perencanaan</button>
-          <button type="button" class="tab-btn" data-teacher-tab="stage-exec">2. Pelaksanaan</button>
-          <button type="button" class="tab-btn" data-teacher-tab="stage-eval">3. Evaluasi &amp; Tindak Lanjut</button>
-          <button type="button" class="tab-btn" data-teacher-tab="print-doc">Lembar Cetak Resmi</button>
         </div>
 
         <!-- Tahap 1: Perencanaan -->
-        <div id="pane-stage-plan" class="teacher-pane">
+        <div class="stage-card" id="cardStagePlan">
           <div class="stage-header">
-            <h3 style="margin:0; color:var(--navy);">Tahap 1: Perencanaan Kinerja (1 Semester)</h3>
-            <span id="badgePlanStatus" class="status-pill st-not_started">Belum Diisi</span>
+            <h3 class="stage-title">Tahap 1: Perencanaan Kinerja (1 Semester)</h3>
+            <span class="status-pill st-locked" id="badgePlanStatus">Belum Diisi</span>
           </div>
           <form id="formStagePlan">
             <div class="form-group">
-              <label for="planQ1">1. Fokus pembelajaran, layanan, atau tugas pokok utama apa yang ingin ditingkatkan semester ini?</label>
-              <textarea id="planQ1" required placeholder="Tuliskan fokus kerja yang direncanakan selama satu semester..."></textarea>
+              <label for="planQ1">1. Fokus utama pembelajaran atau tugas pokok apa yang ingin ditingkatkan selama satu semester ini? <span class="req">*</span></label>
+              <textarea id="planQ1" placeholder="Tuliskan fokus utama yang ingin dicapai..."></textarea>
             </div>
             <div class="form-group">
-              <label for="planQ2">2. Kegiatan/strategi konkret apa yang akan dilakukan dan bukti apa yang akan disiapkan?</label>
-              <textarea id="planQ2" required placeholder="Jelaskan rencana aksi dan bukti dukung (modul, jurnal, rekap kegiatan, dokumen, dll.)..."></textarea>
+              <label for="planQ2">2. Rencana kegiatan/langkah konkret dan bentuk bukti dukung apa yang akan disiapkan? <span class="req">*</span></label>
+              <textarea id="planQ2" placeholder="Jelaskan langkah kerja dan bukti pendukungnya..."></textarea>
             </div>
             <div class="form-group">
-              <label for="planQ3">3. Apa indikator keberhasilan atau target yang ingin dicapai pada akhir semester?</label>
-              <textarea id="planQ3" required placeholder="Tuliskan target ketercapaian yang jelas dan terukur..."></textarea>
+              <label for="planQ3">3. Apa indikator/target keberhasilan yang diharapkan tercapai pada akhir semester? <span class="req">*</span></label>
+              <textarea id="planQ3" placeholder="Tuliskan ukuran keberhasilan rencana Anda..."></textarea>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn btn-secondary" id="btnSaveDraftPlan">Simpan Draf</button>
-              <button type="submit" class="btn btn-primary" id="btnSubmitPlan">Kirim Perencanaan ke Kepsek</button>
+              <button type="button" class="btn btn-muted" id="btnSaveDraftPlan">Simpan Draf</button>
+              <button type="button" class="btn btn-primary" id="btnSubmitPlan">Kirim Perencanaan ke Kepsek</button>
             </div>
           </form>
-          <div id="feedbackPlanBox" class="feedback-box hidden"></div>
+          <div id="feedbackBoxPlan" class="feedback-box hidden">
+            <div><strong>Skor Tahap 1:</strong> <span id="scorePlanText">-</span> / 4</div>
+            <div style="margin-top:4px;"><strong>Tanggapan Kepala Sekolah:</strong> <span id="feedbackPlanText">-</span></div>
+          </div>
         </div>
 
         <!-- Tahap 2: Pelaksanaan -->
-        <div id="pane-stage-exec" class="teacher-pane hidden">
+        <div class="stage-card" id="cardStageExec">
           <div class="stage-header">
-            <h3 style="margin:0; color:var(--navy);">Tahap 2: Pelaksanaan Kinerja</h3>
-            <span id="badgeExecStatus" class="status-pill st-locked">Terkunci</span>
+            <h3 class="stage-title">Tahap 2: Pelaksanaan Kinerja</h3>
+            <span class="status-pill st-locked" id="badgeExecStatus">Terkunci</span>
           </div>
           <form id="formStageExec">
             <div class="form-group">
-              <label for="execQ1">1. Kegiatan apa saja yang sudah dilaksanakan dan sejauh mana kesesuaiannya dengan perencanaan?</label>
-              <textarea id="execQ1" required placeholder="Uraikan pelaksanaan tugas dan tingkat kesesuaiannya dengan rencana..."></textarea>
+              <label for="execQ1">1. Kegiatan apa saja yang telah dilaksanakan dan bagaimana kesesuaiannya dengan perencanaan awal? <span class="req">*</span></label>
+              <textarea id="execQ1" placeholder="Uraikan pelaksanaan dan tingkat kesesuaiannya..."></textarea>
             </div>
             <div class="form-group">
-              <label for="execQ2">2. Apa tautan/ringkasan bukti pelaksanaan yang sudah berjalan?</label>
-              <textarea id="execQ2" required placeholder="Cantumkan tautan dokumen/foto/perangkat/rekap atau ringkasan bukti..."></textarea>
+              <label for="execQ2">2. Apa bukti pelaksanaan yang telah dilakukan (tautan dokumen/foto/jurnal/kegiatan)? <span class="req">*</span></label>
+              <textarea id="execQ2" placeholder="Cantumkan tautan atau ringkasan bukti pelaksanaan..."></textarea>
             </div>
             <div class="form-group">
-              <label for="execQ3">3. Apakah ada penyesuaian rencana saat pelaksanaan di lapangan, dan apa alasannya?</label>
-              <textarea id="execQ3" required placeholder="Jelaskan bila ada penyesuaian jadwal, metode, atau strategi kerja..."></textarea>
+              <label for="execQ3">3. Apakah ada penyesuaian strategi di lapangan dan apa alasannya? <span class="req">*</span></label>
+              <textarea id="execQ3" placeholder="Jelaskan penyesuaian yang dilakukan bila ada..."></textarea>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn btn-secondary" id="btnSaveDraftExec">Simpan Draf</button>
-              <button type="submit" class="btn btn-primary" id="btnSubmitExec">Kirim Pelaksanaan ke Kepsek</button>
+              <button type="button" class="btn btn-muted" id="btnSaveDraftExec">Simpan Draf</button>
+              <button type="button" class="btn btn-primary" id="btnSubmitExec">Kirim Pelaksanaan ke Kepsek</button>
             </div>
           </form>
-          <div id="feedbackExecBox" class="feedback-box hidden"></div>
+          <div id="feedbackBoxExec" class="feedback-box hidden">
+            <div><strong>Skor Tahap 2:</strong> <span id="scoreExecText">-</span> / 4</div>
+            <div style="margin-top:4px;"><strong>Tanggapan Kepala Sekolah:</strong> <span id="feedbackExecText">-</span></div>
+          </div>
         </div>
 
         <!-- Tahap 3: Evaluasi & Tindak Lanjut -->
-        <div id="pane-stage-eval" class="teacher-pane hidden">
+        <div class="stage-card" id="cardStageEval">
           <div class="stage-header">
-            <h3 style="margin:0; color:var(--navy);">Tahap 3: Evaluasi &amp; Tindak Lanjut</h3>
-            <span id="badgeEvalStatus" class="status-pill st-locked">Terkunci</span>
+            <h3 class="stage-title">Tahap 3: Evaluasi &amp; Tindak Lanjut</h3>
+            <span class="status-pill st-locked" id="badgeEvalStatus">Terkunci</span>
           </div>
           <form id="formStageEval">
             <div class="form-group">
-              <label for="evalQ1">1. Apa hasil atau capaian paling nyata yang terwujud dari pelaksanaan semester ini?</label>
-              <textarea id="evalQ1" required placeholder="Tuliskan hasil atau capaian yang terwujud..."></textarea>
+              <label for="evalQ1">1. Apa capaian atau hasil nyata yang diperoleh dari pelaksanaan selama periode ini? <span class="req">*</span></label>
+              <textarea id="evalQ1" placeholder="Tuliskan hasil atau capaian utama..."></textarea>
             </div>
             <div class="form-group">
-              <label for="evalQ2">2. Kendala apa saja yang dihadapi selama proses berlangsung?</label>
-              <textarea id="evalQ2" required placeholder="Sebutkan kendala teknis, waktu, sarana, atau pelaksanaan..."></textarea>
+              <label for="evalQ2">2. Kendala atau tantangan apa yang dihadapi selama proses berlangsung? <span class="req">*</span></label>
+              <textarea id="evalQ2" placeholder="Jelaskan kendala yang muncul..."></textarea>
             </div>
             <div class="form-group">
-              <label for="evalQ3">3. Apa rencana tindak lanjut atau perbaikan untuk semester/periode berikutnya?</label>
-              <textarea id="evalQ3" required placeholder="Tuliskan langkah perbaikan berkelanjutan..."></textarea>
+              <label for="evalQ3">3. Apa rencana tindak lanjut atau perbaikan pada periode berikutnya? <span class="req">*</span></label>
+              <textarea id="evalQ3" placeholder="Tuliskan rencana tindak lanjut ke depan..."></textarea>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn btn-secondary" id="btnSaveDraftEval">Simpan Draf</button>
-              <button type="submit" class="btn btn-primary" id="btnSubmitEval">Kirim Evaluasi &amp; Tindak Lanjut ke Kepsek</button>
+              <button type="button" class="btn btn-muted" id="btnSaveDraftEval">Simpan Draf</button>
+              <button type="button" class="btn btn-primary" id="btnSubmitEval">Kirim Evaluasi ke Kepsek</button>
             </div>
           </form>
-          <div id="feedbackEvalBox" class="feedback-box hidden"></div>
-        </div>
-
-        <!-- Pane Lembar Cetak -->
-        <div id="pane-print-doc" class="teacher-pane hidden">
-          <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
-            <button type="button" class="btn btn-success" onclick="window.print()">Cetak / Simpan PDF</button>
+          <div id="feedbackBoxEval" class="feedback-box hidden">
+            <div><strong>Skor Tahap 3:</strong> <span id="scoreEvalText">-</span> / 4</div>
+            <div style="margin-top:4px;"><strong>Tanggapan Kepala Sekolah:</strong> <span id="feedbackEvalText">-</span></div>
           </div>
-          <div id="teacherPrintArea"></div>
         </div>
       </div>
 
-      <div id="teacherPrintFallback" class="hidden"></div>
-    </section>
+      <!-- Dashboard Kepala Sekolah -->
+      <div id="principalDashboard" class="hidden">
+        <div class="card">
+          <h2 class="card-title">Panel Penilaian &amp; Tanggapan Kepala Sekolah — SD Negeri 17 Dauh Puri</h2>
+          <p class="card-desc">
+            Pilih guru atau pegawai kontrak untuk meninjau jawaban tiap tahap, memberi tanggapan &amp; skor (1–4), mengatur periode aktif, memproses reset password, dan mencetak berkas resmi.
+          </p>
 
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 3: DASHBOARD KEPALA SEKOLAH                                    -->
-    <!-- ===================================================================== -->
-    <section id="principalDashboard" class="hidden">
-      <div class="card no-print">
-        <h2 class="card-title">Panel Penilaian &amp; Tanggapan Kepala Sekolah — SD Negeri 17 Dauh Puri</h2>
-        <p class="card-desc">
-          Pilih guru atau pegawai kontrak untuk meninjau jawaban tiap tahap, memberi tanggapan &amp; skor (1–4), memproses reset password, dan mencetak berkas resmi.
-        </p>
+          <!-- Pengaturan Periode Penilaian Aktif -->
+          <div class="card" style="background: var(--surface-subtle); margin-bottom: 16px; padding: 15px;">
+            <h3 class="card-title" style="font-size:0.98rem;">Pengaturan Periode Penilaian Aktif (Semester / Tahun Ajaran)</h3>
+            <p class="card-desc" style="margin-bottom:10px;">
+              Ubah periode saat memasuki Semester Genap atau tahun ajaran baru (contoh: <em>Semester Genap 2026/2027</em> atau <em>Semester Ganjil 2027/2028</em>). Data periode sebelumnya tetap aman tersimpan di Google Sheets.
+            </p>
+            <div class="grid-2" style="align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="activePeriodInput">Nama Periode Aktif</label>
+                <input type="text" id="activePeriodInput" placeholder="Contoh: Semester Genap 2026/2027" />
+              </div>
+              <div class="btn-row" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" id="btnUpdatePeriod">Simpan Periode Aktif</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="form-group">
-          <label for="selectTeacherRecord">Pilih Guru / Pegawai Kontrak</label>
-          <select id="selectTeacherRecord"></select>
+          <!-- Identitas Penandatangan Berkas Cetak -->
+          <div class="card" style="background: var(--surface-subtle); margin-bottom: 16px; padding: 15px;">
+            <h3 class="card-title" style="font-size:0.98rem;">Identitas Penandatangan pada Lembar Cetak Resmi</h3>
+            <p class="card-desc" style="margin-bottom:10px;">
+              Nama dan NIP Kepala Sekolah akan langsung tercetak di bagian tanda tangan berkas resmi.
+            </p>
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="principalSignerName">Nama Kepala Sekolah</label>
+                <input type="text" id="principalSignerName" placeholder="Contoh: I Wayan Sudiana, S.Pd., M.Pd." />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="principalSignerNip">NIP Kepala Sekolah</label>
+                <input type="text" id="principalSignerNip" placeholder="Contoh: 19701231 199503 1 004" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="selectTeacherRecord">Pilih Guru / Pegawai Kontrak</label>
+            <select id="selectTeacherRecord"></select>
+          </div>
+
+          <div id="selectedTeacherSummary" class="card" style="background: var(--surface-subtle); margin-bottom: 16px;"></div>
+
+          <form id="principalReviewForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="reviewStageSelect">Pilih Tahap yang Dinilai / Ditanggapi <span class="req">*</span></label>
+                <select id="reviewStageSelect">
+                  <option value="plan">Tahap 1: Perencanaan</option>
+                  <option value="exec">Tahap 2: Pelaksanaan</option>
+                  <option value="eval">Tahap 3: Evaluasi &amp; Tindak Lanjut</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reviewScore">Skor Penilaian Tahap (1–4) <span class="req">*</span></label>
+                <select id="reviewScore">
+                  <option value="4">4 - Sangat Baik</option>
+                  <option value="3" selected>3 - Baik</option>
+                  <option value="2">2 - Cukup / Perlu Peningkatan</option>
+                  <option value="1">1 - Kurang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewFeedback">Tanggapan &amp; Catatan Arahan Kepala Sekolah <span class="req">*</span></label>
+              <textarea id="reviewFeedback" required placeholder="Tuliskan tanggapan, apresiasi, atau arahan perbaikan untuk tahap ini..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewFinalNotes">Catatan Penutup / Tindak Lanjut Kontrak (Opsional)</label>
+              <textarea id="reviewFinalNotes" placeholder="Catatan umum / rekomendasi tindak lanjut pengelolaan kinerja..."></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-success" id="btnSaveReview">Simpan Tanggapan &amp; Setujui Tahap</button>
+              <button type="button" class="btn btn-outline" id="btnPrintSelected">Cetak Berkas Pegawai Terpilih</button>
+            </div>
+          </form>
         </div>
 
-        <div id="principalSelectedSummary" class="metrics"></div>
-
-        <div class="grid-2" style="margin-bottom: 14px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="principalSignerName">Nama Kepala Sekolah (untuk Berkas Cetak)</label>
-            <input type="text" id="principalSignerName" placeholder="Contoh: Nama Kepala Sekolah, S.Pd., M.Pd." />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="principalSignerNip">NIP Kepala Sekolah (untuk Berkas Cetak)</label>
-            <input type="text" id="principalSignerNip" placeholder="Contoh: 19701231 199504 1 002" />
-          </div>
-        </div>
-
-        <form id="principalReviewForm" class="card" style="background: var(--surface-subtle); margin-top: 10px;">
-          <h3 class="card-title" style="font-size:1rem;">Beri Tanggapan &amp; Skor Tahap</h3>
-          <div class="form-group">
-            <label for="reviewStageSelect">Pilih Tahap yang Dinilai / Ditanggapi</label>
-            <select id="reviewStageSelect">
-              <option value="plan">Tahap 1: Perencanaan</option>
-              <option value="exec">Tahap 2: Pelaksanaan</option>
-              <option value="eval">Tahap 3: Evaluasi &amp; Tindak Lanjut</option>
-            </select>
-          </div>
-          <div id="principalStageAnswersPreview" class="feedback-box" style="margin-bottom:12px;"></div>
-          <div class="form-group">
-            <label for="reviewScore">Skor Tahap (1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Sangat Baik)</label>
-            <select id="reviewScore" required>
-              <option value="4">4 - Sangat Baik</option>
-              <option value="3" selected>3 - Baik</option>
-              <option value="2">2 - Cukup</option>
-              <option value="1">1 - Kurang</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="reviewFeedback">Catatan Tanggapan / Arahan Kepala Sekolah</label>
-            <textarea id="reviewFeedback" required placeholder="Tuliskan tanggapan atau arahan pada tahap ini..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="reviewFinalNotes">Catatan Penutup / Rekomendasi Tindak Lanjut Kontrak (Opsional)</label>
-            <textarea id="reviewFinalNotes" placeholder="Catatan umum hasil pengelolaan kinerja semester ini..."></textarea>
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnSaveReview">Simpan Tanggapan &amp; Nilai Tahap</button>
-            <button type="button" class="btn btn-success" onclick="window.print()">Cetak Berkas Terpilih</button>
-          </div>
-        </form>
-
-        <div class="card" style="margin-top:16px;">
-          <h3 class="card-title" style="font-size:1rem;">Permintaan Reset Password Menunggu Proses</h3>
+        <!-- Daftar Permintaan Reset Password -->
+        <div class="card">
+          <h3 class="card-title">Daftar Permintaan Reset Password</h3>
+          <p class="card-desc">Tetapkan password baru untuk akun yang mengajukan lupa password.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -934,108 +1031,100 @@
                   <th>ID</th>
                   <th>Nama &amp; Email</th>
                   <th>Catatan</th>
-                  <th>Password Baru Sementara</th>
+                  <th>Password Baru</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="resetRequestsBody">
-                <tr><td colspan="5">Memuat data...</td></tr>
+                <tr>
+                  <td colspan="5">Belum ada permintaan reset password yang menunggu.</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
-
-      <div id="principalPrintArea"></div>
     </section>
-  </div>
+  </main>
 
-  <!-- Footer Identitas Pengembang di Setiap Halaman -->
-  <footer class="page-footer">
-    <strong>SD Negeri 17 Dauh Puri</strong> &bull; Sistem Penilaian Kinerja Guru &amp; Pegawai Kontrak &bull; Dikembangkan oleh <strong>3D Creative</strong>
+  <!-- Area Cetak Resmi -->
+  <section id="printableArea"></section>
+
+  <!-- Footer -->
+  <footer class="app-footer no-print">
+    <div class="footer-inner">
+      <div>
+        <strong>SD Negeri 17 Dauh Puri</strong> &bull; Sistem Penilaian Kinerja Guru &amp; Pegawai Kontrak
+      </div>
+      <div>
+        Dikembangkan oleh <strong>3D Creative</strong>
+      </div>
+    </div>
   </footer>
 
   <script>
-    /**
-     * =========================================================================
-     * KONFIGURASI APLIKASI — SD NEGERI 17 DAUH PURI (3D CREATIVE)
-     * Ganti nilai APPS_SCRIPT_URL dengan URL Web App hasil Deploy Google Apps Script.
-     * =========================================================================
-     */
+    /* =========================================================================
+       KONFIGURASI WEB APP GOOGLE APPS SCRIPT & IDENTITAS INSTITUSI
+       ========================================================================= */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwnx6oVkqSCO5vtbM2cK5rv-Z7C363_8ZxXa6QMYbrGAVIv_6xs3DM0y6rYA2hiQWmPA/exec";
     const SCHOOL_NAME = "SD Negeri 17 Dauh Puri";
     const DEVELOPER_NAME = "3D Creative";
+    const DEFAULT_PERIOD = "Semester Ganjil 2026/2027";
     const DEFAULT_PRINCIPAL_NAME = "Kepala SD Negeri 17 Dauh Puri";
     const DEFAULT_PRINCIPAL_NIP = "-";
 
     const STATE = {
       user: null,
       dashboard: null,
+      activePeriod: DEFAULT_PERIOD,
       selectedTeacherEmail: "",
       principalName: localStorage.getItem("sdn17_kepsek_name") || DEFAULT_PRINCIPAL_NAME,
       principalNip: localStorage.getItem("sdn17_kepsek_nip") || DEFAULT_PRINCIPAL_NIP
     };
 
-    function getPrincipalIdentity() {
-      const nameInput = document.getElementById("principalSignerName");
-      const nipInput = document.getElementById("principalSignerNip");
-      const nameVal = (nameInput && nameInput.value.trim()) || STATE.principalName || DEFAULT_PRINCIPAL_NAME;
-      const nipVal = (nipInput && nipInput.value.trim()) || STATE.principalNip || DEFAULT_PRINCIPAL_NIP;
-      return { name: nameVal, nip: nipVal };
+    function syncPeriodDisplay(periodName) {
+      const p = String(periodName || STATE.activePeriod || DEFAULT_PERIOD).trim();
+      STATE.activePeriod = p;
+
+      const badge = document.getElementById("periodBadge");
+      if (badge) badge.textContent = `Periode: ${p}`;
+
+      const regPeriod = document.getElementById("regPeriod");
+      if (regPeriod) regPeriod.value = p;
+
+      const periodInput = document.getElementById("activePeriodInput");
+      if (periodInput && document.activeElement !== periodInput) {
+        periodInput.value = p;
+      }
     }
 
-    function bindPrincipalSignerInputs() {
-      const nameInput = document.getElementById("principalSignerName");
-      const nipInput = document.getElementById("principalSignerNip");
-      if (!nameInput || !nipInput) return;
+    (async function fetchInitialPeriod() {
+      syncPeriodDisplay(STATE.activePeriod);
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("MASUKKAN_URL_WEB_APP")) return;
+      try {
+        const resp = await fetch(`${APPS_SCRIPT_URL}?action=getActivePeriod`);
+        const json = await resp.json();
+        if (json && json.success && json.active_period) {
+          syncPeriodDisplay(json.active_period);
+        }
+      } catch (e) {
+        // Gunakan nilai periode bawaan bila belum terhubung
+      }
+    })();
 
-      nameInput.value = STATE.principalName === DEFAULT_PRINCIPAL_NAME ? "" : STATE.principalName;
-      nipInput.value = STATE.principalNip === DEFAULT_PRINCIPAL_NIP ? "" : STATE.principalNip;
-
-      const onSignerChange = () => {
-        STATE.principalName = nameInput.value.trim() || DEFAULT_PRINCIPAL_NAME;
-        STATE.principalNip = nipInput.value.trim() || DEFAULT_PRINCIPAL_NIP;
-        localStorage.setItem("sdn17_kepsek_name", STATE.principalName);
-        localStorage.setItem("sdn17_kepsek_nip", STATE.principalNip);
-        const records = (STATE.dashboard && STATE.dashboard.records) || [];
-        const rec = records.find((r) => r.teacher_email === STATE.selectedTeacherEmail) || {};
-        document.getElementById("principalPrintArea").innerHTML = buildPrintableDocument(rec);
-      };
-
-      nameInput.addEventListener("input", onSignerChange);
-      nipInput.addEventListener("input", onSignerChange);
-    }
-
+    // Utilitas Pesan
     function showAlert(message, type = "info") {
-      const el = document.getElementById("globalAlert");
-      el.textContent = message;
-      el.className = "alert show alert-" + type + " no-print";
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const box = document.getElementById("alertBox");
+      box.className = `alert alert-${type} no-print`;
+      box.textContent = message;
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function hideAlert() {
-      const el = document.getElementById("globalAlert");
-      el.className = "alert no-print";
-      el.textContent = "";
-    }
-
-    function formatStatusLabel(status) {
-      const map = {
-        locked: "Terkunci",
-        not_started: "Belum Diisi",
-        draft: "Draf Tersimpan",
-        submitted: "Menunggu Kepsek",
-        approved: "Disetujui Kepsek"
-      };
-      return map[String(status || "").toLowerCase()] || "Belum Diisi";
-    }
-
-    function statusClass(status) {
-      const s = String(status || "not_started").toLowerCase();
-      if (s === "approved") return "st-approved";
-      if (s === "submitted") return "st-submitted";
-      if (s === "draft" || s === "not_started") return "st-not_started";
-      return "st-locked";
+      const box = document.getElementById("alertBox");
+      box.classList.add("hidden");
+      box.textContent = "";
     }
 
     function escapeHtml(str) {
@@ -1043,53 +1132,99 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatMultiline(str) {
+      return escapeHtml(str || "-").replace(/\n/g, "<br>");
     }
 
     async function callApi(payload) {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("MASUKKAN_URL_WEB_APP")) {
-        throw new Error(
-          "URL Google Apps Script belum diatur. Silakan isi APPS_SCRIPT_URL di dalam file index.html."
-        );
+        throw new Error("URL Google Apps Script belum diatur pada variabel APPS_SCRIPT_URL di index.html.");
       }
-
       const response = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-
       const text = await response.text();
       try {
         return JSON.parse(text);
       } catch (e) {
-        throw new Error("Respons server tidak valid. Pastikan deployment Apps Script berstatus 'Anyone'.");
+        throw new Error("Respons server tidak valid: " + text);
       }
     }
 
-    // --- Navigasi Tab Auth ---
-    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-auth-tab");
-        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+    // Navigasi Tab Auth
+    function switchAuthTab(tabName) {
+      hideAlert();
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const resetForm = document.getElementById("resetRequestForm");
 
-        document.getElementById("loginForm").classList.toggle("hidden", target !== "login");
-        document.getElementById("registerForm").classList.toggle("hidden", target !== "register");
-        document.getElementById("resetForm").classList.toggle("hidden", target !== "reset");
-        hideAlert();
-      });
+      const tLogin = document.getElementById("tabLoginBtn");
+      const tReg = document.getElementById("tabRegisterBtn");
+      const tReset = document.getElementById("tabResetBtn");
+
+      loginForm.classList.toggle("hidden", tabName !== "login");
+      registerForm.classList.toggle("hidden", tabName !== "register");
+      resetForm.classList.toggle("hidden", tabName !== "reset");
+
+      tLogin.classList.toggle("active", tabName === "login");
+      tReg.classList.toggle("active", tabName === "register");
+      tReset.classList.toggle("active", tabName === "reset");
+    }
+
+    document.getElementById("tabLoginBtn").addEventListener("click", () => switchAuthTab("login"));
+    document.getElementById("tabRegisterBtn").addEventListener("click", () => switchAuthTab("register"));
+    document.getElementById("tabResetBtn").addEventListener("click", () => switchAuthTab("reset"));
+    document.getElementById("goToResetLink").addEventListener("click", () => switchAuthTab("reset"));
+
+    // Registrasi
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert();
+      const btn = document.getElementById("btnRegister");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const res = await callApi({
+          action: "register",
+          full_name: document.getElementById("regFullName").value.trim(),
+          employee_type: document.getElementById("regEmployeeType").value,
+          email: document.getElementById("regEmail").value.trim(),
+          password: document.getElementById("regPassword").value,
+          subject_or_class: document.getElementById("regSubjectOrClass").value.trim(),
+          phone: document.getElementById("regPhone").value.trim(),
+          contract_period: STATE.activePeriod
+        });
+
+        if (!res.success) {
+          showAlert(res.message, "warning");
+          return;
+        }
+
+        document.getElementById("registerForm").reset();
+        syncPeriodDisplay(STATE.activePeriod);
+        document.getElementById("loginEmail").value = res.email || "";
+        switchAuthTab("login");
+        showAlert(res.message, "success");
+      } catch (err) {
+        showAlert(err.message, "danger");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Daftar & Sinkronkan";
+      }
     });
 
-    document.getElementById("goToResetLink").addEventListener("click", () => {
-      document.querySelector('[data-auth-tab="reset"]').click();
-    });
-
-    // --- Login ---
+    // Login
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
-      const btn = document.getElementById("btnLoginSubmit");
+      const btn = document.getElementById("btnLogin");
       btn.disabled = true;
       btn.textContent = "Memproses...";
 
@@ -1101,66 +1236,30 @@
         });
 
         if (!res.success) {
-          showAlert(res.message, "danger");
+          showAlert(res.message, "warning");
           return;
         }
 
         STATE.user = res.user;
         STATE.dashboard = res.dashboard;
-        sessionStorage.setItem("kinerja_sdn17_session", JSON.stringify({ user: STATE.user }));
-
+        if (res.dashboard && res.dashboard.active_period) {
+          syncPeriodDisplay(res.dashboard.active_period);
+        }
         renderSession();
         showAlert(res.message, "success");
       } catch (err) {
         showAlert(err.message, "danger");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Login";
+        btn.textContent = "Masuk Aplikasi";
       }
     });
 
-    // --- Pendaftaran Guru & Pegawai Kontrak ---
-    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    // Permintaan Lupa Password
+    document.getElementById("resetRequestForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
-      const btn = document.getElementById("btnRegisterSubmit");
-      btn.disabled = true;
-      btn.textContent = "Mendaftarkan...";
-
-      try {
-        const res = await callApi({
-          action: "register",
-          employee_type: document.getElementById("regEmployeeType").value,
-          full_name: document.getElementById("regName").value.trim(),
-          email: document.getElementById("regEmail").value.trim(),
-          password: document.getElementById("regPassword").value,
-          subject_or_class: document.getElementById("regSubject").value.trim(),
-          phone: document.getElementById("regPhone").value.trim(),
-          contract_period: document.getElementById("regPeriod").value.trim()
-        });
-
-        if (!res.success) {
-          showAlert(res.message, "danger");
-          return;
-        }
-
-        showAlert(res.message, "success");
-        document.getElementById("registerForm").reset();
-        document.getElementById("loginEmail").value = res.email || "";
-        document.querySelector('[data-auth-tab="login"]').click();
-      } catch (err) {
-        showAlert(err.message, "danger");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Daftar Akun";
-      }
-    });
-
-    // --- Lupa Password ---
-    document.getElementById("resetForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert();
-      const btn = document.getElementById("btnResetSubmit");
+      const btn = document.getElementById("btnRequestReset");
       btn.disabled = true;
       btn.textContent = "Mengirim...";
 
@@ -1176,8 +1275,9 @@
           return;
         }
 
+        document.getElementById("resetRequestForm").reset();
+        switchAuthTab("login");
         showAlert(res.message, "success");
-        document.getElementById("resetForm").reset();
       } catch (err) {
         showAlert(err.message, "danger");
       } finally {
@@ -1186,167 +1286,195 @@
       }
     });
 
-    // --- Refresh & Logout ---
-    document.getElementById("btnRefresh").addEventListener("click", async () => {
-      if (!STATE.user) return;
-      try {
-        const res = await callApi({
-          action: "getDashboard",
-          email: STATE.user.email,
-          role: STATE.user.role
-        });
-        if (res.success) {
-          STATE.dashboard = res.data;
-          renderDashboard();
-          showAlert("Data berhasil diperbarui dari Google Sheets.", "info");
-        }
-      } catch (err) {
-        showAlert(err.message, "danger");
-      }
-    });
-
-    document.getElementById("btnLogout").addEventListener("click", () => {
-      STATE.user = null;
-      STATE.dashboard = null;
-      STATE.selectedTeacherEmail = "";
-      sessionStorage.removeItem("kinerja_sdn17_session");
-      document.getElementById("sessionBar").classList.add("hidden");
-      document.getElementById("teacherDashboard").classList.add("hidden");
-      document.getElementById("principalDashboard").classList.add("hidden");
-      document.getElementById("authSection").classList.remove("hidden");
-      document.getElementById("loginForm").reset();
-      showAlert("Anda telah keluar dari sesi.", "info");
-    });
-
+    // Render Sesi & Dashboard
     function renderSession() {
       if (!STATE.user) return;
       document.getElementById("authSection").classList.add("hidden");
       document.getElementById("sessionBar").classList.remove("hidden");
+      document.getElementById("dashboardSection").classList.remove("hidden");
 
-      const roleText =
+      const roleLabel =
         STATE.user.role === "principal"
           ? "Kepala Sekolah"
           : STATE.user.employee_type || "Pegawai Kontrak";
 
-      document.getElementById("userInfoText").textContent = `${STATE.user.full_name} — ${roleText}`;
-      if (STATE.user.contract_period) {
-        document.getElementById("periodBadge").textContent = `Periode: ${STATE.user.contract_period}`;
-      }
+      document.getElementById("userInfoText").textContent = `${STATE.user.full_name} (${roleLabel})`;
+      document.getElementById("userDetailText").textContent =
+        STATE.user.role === "principal"
+          ? `${SCHOOL_NAME} • Penilai Kinerja`
+          : `${SCHOOL_NAME} • ${STATE.user.subject_or_class || "-"}`;
+
+      const currentPeriod =
+        (STATE.dashboard && STATE.dashboard.active_period) ||
+        STATE.user.contract_period ||
+        STATE.activePeriod;
+      syncPeriodDisplay(currentPeriod);
 
       renderDashboard();
     }
 
     function renderDashboard() {
-      if (!STATE.user || !STATE.dashboard) return;
+      const isPrincipal = STATE.user && STATE.user.role === "principal";
+      document.getElementById("employeeDashboard").classList.toggle("hidden", isPrincipal);
+      document.getElementById("principalDashboard").classList.toggle("hidden", !isPrincipal);
 
-      if (STATE.user.role === "principal") {
-        document.getElementById("teacherDashboard").classList.add("hidden");
-        document.getElementById("principalDashboard").classList.remove("hidden");
+      if (isPrincipal) {
         renderPrincipalDashboard();
       } else {
-        document.getElementById("principalDashboard").classList.add("hidden");
-        document.getElementById("teacherDashboard").classList.remove("hidden");
-        renderTeacherDashboard();
+        renderEmployeeDashboard();
       }
     }
 
-    // --- Tab Guru & Pegawai Kontrak ---
-    document.querySelectorAll("[data-teacher-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-teacher-tab");
-        document.querySelectorAll("[data-teacher-tab]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".teacher-pane").forEach((pane) => {
-          pane.classList.toggle("hidden", pane.id !== "pane-" + target);
-        });
-      });
-    });
+    function stageBadgeInfo(status) {
+      const s = String(status || "not_started").toLowerCase();
+      if (s === "approved") return { label: "Disetujui Kepsek", cls: "st-approved" };
+      if (s === "submitted") return { label: "Menunggu Tanggapan Kepsek", cls: "st-submitted" };
+      if (s === "draft") return { label: "Draf Tersimpan", cls: "st-draft" };
+      if (s === "locked") return { label: "Terkunci (Menunggu Tahap Sebelumnya)", cls: "st-locked" };
+      return { label: "Belum Diisi", cls: "st-locked" };
+    }
 
-    function renderTeacherDashboard() {
-      const rec = STATE.dashboard.record || {};
-      const planSt = rec.plan_status || "not_started";
-      const execSt = rec.exec_status || "locked";
-      const evalSt = rec.eval_status || "locked";
+    // Dashboard Guru & Pegawai Kontrak
+    function renderEmployeeDashboard() {
+      const rec = (STATE.dashboard && STATE.dashboard.record) || {};
+      const empType = rec.employee_type || STATE.user.employee_type || "Pegawai Kontrak";
+      const unit = rec.subject_or_class || STATE.user.subject_or_class || "-";
 
-      document.getElementById("tMetricPlan").textContent = formatStatusLabel(planSt);
-      document.getElementById("tMetricExec").textContent = formatStatusLabel(execSt);
-      document.getElementById("tMetricEval").textContent = formatStatusLabel(evalSt);
+      document.getElementById("empMetaSummary").textContent = `${empType} • ${unit}`;
+      document.getElementById("empFinalScore").textContent =
+        rec.final_score !== "" && rec.final_score !== undefined ? rec.final_score : "-";
+      document.getElementById("empPredicate").textContent = rec.predicate || "Belum Ditetapkan";
 
-      const scoreText =
-        rec.final_score !== "" && rec.final_score !== undefined
-          ? `${rec.final_score} (${rec.predicate || "-"})`
-          : "Belum Dinilai";
-      document.getElementById("tMetricFinal").textContent = scoreText;
+      const finalNotesBox = document.getElementById("empFinalNotesBox");
+      if (rec.final_notes) {
+        finalNotesBox.classList.remove("hidden");
+        document.getElementById("empFinalNotesText").textContent = rec.final_notes;
+      } else {
+        finalNotesBox.classList.add("hidden");
+      }
 
-      setStageBadge("badgePlanStatus", planSt);
+      const pStatus = String(rec.plan_status || "not_started").toLowerCase();
+      const eStatus = String(rec.exec_status || "locked").toLowerCase();
+      const vStatus = String(rec.eval_status || "locked").toLowerCase();
+
+      let doneCount = 0;
+      if (pStatus === "approved") doneCount++;
+      if (eStatus === "approved") doneCount++;
+      if (vStatus === "approved") doneCount++;
+      document.getElementById("empStageProgress").textContent = `${doneCount} / 3 Tahap Disetujui`;
+
+      // Isi nilai form Tahap 1
       document.getElementById("planQ1").value = rec.plan_q1_focus || "";
       document.getElementById("planQ2").value = rec.plan_q2_action_evidence || "";
       document.getElementById("planQ3").value = rec.plan_q3_target || "";
-      const planLocked = planSt === "approved";
-      setFormDisabled("formStagePlan", planLocked);
-      document.getElementById("btnSaveDraftPlan").disabled = planLocked;
-      document.getElementById("btnSubmitPlan").disabled = planLocked;
-      renderFeedbackBox("feedbackPlanBox", rec.plan_feedback, rec.plan_score, "Tahap Perencanaan");
 
-      setStageBadge("badgeExecStatus", execSt);
+      const bPlan = stageBadgeInfo(pStatus);
+      const badgePlan = document.getElementById("badgePlanStatus");
+      badgePlan.textContent = bPlan.label;
+      badgePlan.className = `status-pill ${bPlan.cls}`;
+
+      const planEditable = pStatus !== "approved";
+      ["planQ1", "planQ2", "planQ3"].forEach((id) => {
+        document.getElementById(id).disabled = !planEditable;
+      });
+      document.getElementById("btnSaveDraftPlan").disabled = !planEditable;
+      document.getElementById("btnSubmitPlan").disabled = !planEditable;
+
+      const fbPlanBox = document.getElementById("feedbackBoxPlan");
+      if (rec.plan_feedback || rec.plan_score) {
+        fbPlanBox.classList.remove("hidden");
+        document.getElementById("scorePlanText").textContent = rec.plan_score || "-";
+        document.getElementById("feedbackPlanText").textContent = rec.plan_feedback || "-";
+      } else {
+        fbPlanBox.classList.add("hidden");
+      }
+
+      // Isi nilai form Tahap 2
       document.getElementById("execQ1").value = rec.exec_q1_alignment || "";
       document.getElementById("execQ2").value = rec.exec_q2_evidence_link || "";
       document.getElementById("execQ3").value = rec.exec_q3_adjustment || "";
-      const execLocked = execSt === "locked" || execSt === "approved";
-      setFormDisabled("formStageExec", execLocked);
-      document.getElementById("btnSaveDraftExec").disabled = execLocked;
-      document.getElementById("btnSubmitExec").disabled = execLocked;
-      renderFeedbackBox("feedbackExecBox", rec.exec_feedback, rec.exec_score, "Tahap Pelaksanaan");
 
-      setStageBadge("badgeEvalStatus", evalSt);
+      const bExec = stageBadgeInfo(eStatus);
+      const badgeExec = document.getElementById("badgeExecStatus");
+      badgeExec.textContent = bExec.label;
+      badgeExec.className = `status-pill ${bExec.cls}`;
+
+      const execEditable = pStatus === "approved" && eStatus !== "approved";
+      ["execQ1", "execQ2", "execQ3"].forEach((id) => {
+        document.getElementById(id).disabled = !execEditable;
+      });
+      document.getElementById("btnSaveDraftExec").disabled = !execEditable;
+      document.getElementById("btnSubmitExec").disabled = !execEditable;
+
+      const fbExecBox = document.getElementById("feedbackBoxExec");
+      if (rec.exec_feedback || rec.exec_score) {
+        fbExecBox.classList.remove("hidden");
+        document.getElementById("scoreExecText").textContent = rec.exec_score || "-";
+        document.getElementById("feedbackExecText").textContent = rec.exec_feedback || "-";
+      } else {
+        fbExecBox.classList.add("hidden");
+      }
+
+      // Isi nilai form Tahap 3
       document.getElementById("evalQ1").value = rec.eval_q1_outcome || "";
       document.getElementById("evalQ2").value = rec.eval_q2_obstacles || "";
       document.getElementById("evalQ3").value = rec.eval_q3_followup || "";
-      const evalLocked = evalSt === "locked" || evalSt === "approved";
-      setFormDisabled("formStageEval", evalLocked);
-      document.getElementById("btnSaveDraftEval").disabled = evalLocked;
-      document.getElementById("btnSubmitEval").disabled = evalLocked;
-      renderFeedbackBox("feedbackEvalBox", rec.eval_feedback, rec.eval_score, "Tahap Evaluasi & Tindak Lanjut");
 
-      const htmlDoc = buildPrintableDocument(rec);
-      document.getElementById("teacherPrintArea").innerHTML = htmlDoc;
-      document.getElementById("teacherPrintFallback").innerHTML = htmlDoc;
-    }
+      const bEval = stageBadgeInfo(vStatus);
+      const badgeEval = document.getElementById("badgeEvalStatus");
+      badgeEval.textContent = bEval.label;
+      badgeEval.className = `status-pill ${bEval.cls}`;
 
-    function setStageBadge(elementId, status) {
-      const el = document.getElementById(elementId);
-      el.textContent = formatStatusLabel(status);
-      el.className = "status-pill " + statusClass(status);
-    }
-
-    function setFormDisabled(formId, disabled) {
-      const form = document.getElementById(formId);
-      form.querySelectorAll("textarea, input, select").forEach((ctrl) => {
-        ctrl.disabled = disabled;
+      const evalEditable = eStatus === "approved" && vStatus !== "approved";
+      ["evalQ1", "evalQ2", "evalQ3"].forEach((id) => {
+        document.getElementById(id).disabled = !evalEditable;
       });
+      document.getElementById("btnSaveDraftEval").disabled = !evalEditable;
+      document.getElementById("btnSubmitEval").disabled = !evalEditable;
+
+      const fbEvalBox = document.getElementById("feedbackBoxEval");
+      if (rec.eval_feedback || rec.eval_score) {
+        fbEvalBox.classList.remove("hidden");
+        document.getElementById("scoreEvalText").textContent = rec.eval_score || "-";
+        document.getElementById("feedbackEvalText").textContent = rec.eval_feedback || "-";
+      } else {
+        fbEvalBox.classList.add("hidden");
+      }
     }
 
-    function renderFeedbackBox(boxId, feedback, score, stageTitle) {
-      const box = document.getElementById(boxId);
-      if (!feedback && !score) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
+    async function handleStageSave(stage, mode) {
+      hideAlert();
+      let answers = {};
+      if (stage === "plan") {
+        answers = {
+          q1: document.getElementById("planQ1").value.trim(),
+          q2: document.getElementById("planQ2").value.trim(),
+          q3: document.getElementById("planQ3").value.trim()
+        };
+      } else if (stage === "exec") {
+        answers = {
+          q1: document.getElementById("execQ1").value.trim(),
+          q2: document.getElementById("execQ2").value.trim(),
+          q3: document.getElementById("execQ3").value.trim()
+        };
+      } else if (stage === "eval") {
+        answers = {
+          q1: document.getElementById("evalQ1").value.trim(),
+          q2: document.getElementById("evalQ2").value.trim(),
+          q3: document.getElementById("evalQ3").value.trim()
+        };
+      }
+
+      if (mode === "submit" && (!answers.q1 || !answers.q2 || !answers.q3)) {
+        showAlert("Harap lengkapi semua pertanyaan wajib pada tahap ini sebelum mengirim ke Kepala Sekolah.", "warning");
         return;
       }
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <strong>Tanggapan &amp; Penilaian Kepala Sekolah (${escapeHtml(stageTitle)}):</strong><br/>
-        Skor Tahap: <strong>${escapeHtml(score || "-")} / 4</strong><br/>
-        Catatan: ${escapeHtml(feedback || "-")}
-      `;
-    }
 
-    async function submitStage(stage, mode, answers) {
-      hideAlert();
       try {
         const res = await callApi({
           action: "saveStage",
           email: STATE.user.email,
+          period: STATE.activePeriod,
           stage: stage,
           mode: mode,
           answers: answers
@@ -1359,7 +1487,7 @@
 
         if (res.dashboard) {
           STATE.dashboard = res.dashboard;
-          renderTeacherDashboard();
+          renderEmployeeDashboard();
         }
         showAlert(res.message, "success");
       } catch (err) {
@@ -1367,168 +1495,176 @@
       }
     }
 
-    document.getElementById("btnSaveDraftPlan").addEventListener("click", () => {
-      submitStage("plan", "draft", {
-        q1: document.getElementById("planQ1").value,
-        q2: document.getElementById("planQ2").value,
-        q3: document.getElementById("planQ3").value
-      });
-    });
+    document.getElementById("btnSaveDraftPlan").addEventListener("click", () => handleStageSave("plan", "draft"));
+    document.getElementById("btnSubmitPlan").addEventListener("click", () => handleStageSave("plan", "submit"));
+    document.getElementById("btnSaveDraftExec").addEventListener("click", () => handleStageSave("exec", "draft"));
+    document.getElementById("btnSubmitExec").addEventListener("click", () => handleStageSave("exec", "submit"));
+    document.getElementById("btnSaveDraftEval").addEventListener("click", () => handleStageSave("eval", "draft"));
+    document.getElementById("btnSubmitEval").addEventListener("click", () => handleStageSave("eval", "submit"));
 
-    document.getElementById("formStagePlan").addEventListener("submit", (e) => {
-      e.preventDefault();
-      submitStage("plan", "submit", {
-        q1: document.getElementById("planQ1").value,
-        q2: document.getElementById("planQ2").value,
-        q3: document.getElementById("planQ3").value
-      });
-    });
+    // Dashboard Kepala Sekolah
+    function bindPrincipalSignerInputs() {
+      const nameInput = document.getElementById("principalSignerName");
+      const nipInput = document.getElementById("principalSignerNip");
+      if (!nameInput || !nipInput) return;
 
-    document.getElementById("btnSaveDraftExec").addEventListener("click", () => {
-      submitStage("exec", "draft", {
-        q1: document.getElementById("execQ1").value,
-        q2: document.getElementById("execQ2").value,
-        q3: document.getElementById("execQ3").value
-      });
-    });
+      nameInput.value = STATE.principalName;
+      nipInput.value = STATE.principalNip;
 
-    document.getElementById("formStageExec").addEventListener("submit", (e) => {
-      e.preventDefault();
-      submitStage("exec", "submit", {
-        q1: document.getElementById("execQ1").value,
-        q2: document.getElementById("execQ2").value,
-        q3: document.getElementById("execQ3").value
-      });
-    });
+      nameInput.oninput = () => {
+        STATE.principalName = nameInput.value.trim() || DEFAULT_PRINCIPAL_NAME;
+        localStorage.setItem("sdn17_kepsek_name", STATE.principalName);
+      };
+      nipInput.oninput = () => {
+        STATE.principalNip = nipInput.value.trim() || DEFAULT_PRINCIPAL_NIP;
+        localStorage.setItem("sdn17_kepsek_nip", STATE.principalNip);
+      };
+    }
 
-    document.getElementById("btnSaveDraftEval").addEventListener("click", () => {
-      submitStage("eval", "draft", {
-        q1: document.getElementById("evalQ1").value,
-        q2: document.getElementById("evalQ2").value,
-        q3: document.getElementById("evalQ3").value
-      });
-    });
+    function getPrincipalIdentity() {
+      const nameInput = document.getElementById("principalSignerName");
+      const nipInput = document.getElementById("principalSignerNip");
+      const rawName = nameInput ? nameInput.value.trim() : STATE.principalName;
+      const rawNip = nipInput ? nipInput.value.trim() : STATE.principalNip;
+      return {
+        name: rawName || DEFAULT_PRINCIPAL_NAME,
+        nip: rawNip || DEFAULT_PRINCIPAL_NIP
+      };
+    }
 
-    document.getElementById("formStageEval").addEventListener("submit", (e) => {
-      e.preventDefault();
-      submitStage("eval", "submit", {
-        q1: document.getElementById("evalQ1").value,
-        q2: document.getElementById("evalQ2").value,
-        q3: document.getElementById("evalQ3").value
-      });
-    });
+    function getSelectedPrincipalRecord() {
+      const records = (STATE.dashboard && STATE.dashboard.records) || [];
+      return (
+        records.find(
+          (r) => String(r.teacher_email || "").toLowerCase() === String(STATE.selectedTeacherEmail || "").toLowerCase()
+        ) || null
+      );
+    }
 
-    // --- Dashboard Kepala Sekolah ---
     function renderPrincipalDashboard() {
       bindPrincipalSignerInputs();
-      const records = STATE.dashboard.records || [];
-      const select = document.getElementById("selectTeacherRecord");
-      select.innerHTML = "";
+      syncPeriodDisplay((STATE.dashboard && STATE.dashboard.active_period) || STATE.activePeriod);
+
+      const records = (STATE.dashboard && STATE.dashboard.records) || [];
+      const selectEl = document.getElementById("selectTeacherRecord");
+      selectEl.innerHTML = "";
 
       if (records.length === 0) {
-        select.innerHTML = `<option value="">Belum ada guru atau pegawai kontrak terdaftar</option>`;
-        document.getElementById("principalSelectedSummary").innerHTML = "";
-        document.getElementById("principalPrintArea").innerHTML = "";
-        renderResetRequests(STATE.dashboard.pending_resets || []);
-        return;
-      }
-
-      records.forEach((r) => {
         const opt = document.createElement("option");
-        opt.value = r.teacher_email;
-        const empType = r.employee_type ? `[${r.employee_type}] ` : "";
-        opt.textContent = `${empType}${r.teacher_name} — ${r.subject_or_class || "-"} (${r.teacher_email})`;
-        select.appendChild(opt);
-      });
-
-      if (
-        !STATE.selectedTeacherEmail ||
-        !records.some((r) => r.teacher_email === STATE.selectedTeacherEmail)
-      ) {
-        STATE.selectedTeacherEmail = records[0].teacher_email;
+        opt.value = "";
+        opt.textContent = "Belum ada data guru / pegawai kontrak pada periode ini";
+        selectEl.appendChild(opt);
+        STATE.selectedTeacherEmail = "";
+        document.getElementById("selectedTeacherSummary").innerHTML =
+          "<p style='margin:0;color:var(--text-muted);'>Belum ada data kinerja untuk ditampilkan.</p>";
+      } else {
+        if (!records.some((r) => String(r.teacher_email).toLowerCase() === String(STATE.selectedTeacherEmail).toLowerCase())) {
+          STATE.selectedTeacherEmail = records[0].teacher_email;
+        }
+        records.forEach((rec) => {
+          const opt = document.createElement("option");
+          opt.value = rec.teacher_email;
+          opt.textContent = `${rec.teacher_name} — ${rec.employee_type || "Pegawai Kontrak"} (${rec.subject_or_class || "-"})`;
+          if (String(rec.teacher_email).toLowerCase() === String(STATE.selectedTeacherEmail).toLowerCase()) {
+            opt.selected = true;
+          }
+          selectEl.appendChild(opt);
+        });
+        renderSelectedTeacherSummary();
       }
-      select.value = STATE.selectedTeacherEmail;
 
-      updatePrincipalTeacherView();
-      renderResetRequests(STATE.dashboard.pending_resets || []);
+      renderResetRequestsTable();
     }
 
     document.getElementById("selectTeacherRecord").addEventListener("change", (e) => {
       STATE.selectedTeacherEmail = e.target.value;
-      updatePrincipalTeacherView();
+      renderSelectedTeacherSummary();
     });
 
-    document.getElementById("reviewStageSelect").addEventListener("change", () => {
-      updatePrincipalStagePreview();
-    });
+    function renderSelectedTeacherSummary() {
+      const rec = getSelectedPrincipalRecord();
+      const box = document.getElementById("selectedTeacherSummary");
+      if (!rec) {
+        box.innerHTML = "<p style='margin:0;color:var(--text-muted);'>Pilih pegawai kontrak terlebih dahulu.</p>";
+        return;
+      }
 
-    function updatePrincipalTeacherView() {
-      const records = STATE.dashboard.records || [];
-      const rec = records.find((r) => r.teacher_email === STATE.selectedTeacherEmail) || {};
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div>
+            <strong>${escapeHtml(rec.teacher_name)}</strong> (${escapeHtml(rec.employee_type || "Pegawai Kontrak")})<br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">
+              Tugas/Unit: ${escapeHtml(rec.subject_or_class || "-")} • Email: ${escapeHtml(rec.teacher_email)} • Periode: ${escapeHtml(rec.period || STATE.activePeriod)}
+            </span>
+          </div>
+          <div style="text-align:right;">
+            <div><strong>Nilai Akhir:</strong> ${escapeHtml(rec.final_score !== "" && rec.final_score !== undefined ? rec.final_score : "-")}</div>
+            <div><strong>Predikat:</strong> ${escapeHtml(rec.predicate || "Belum Ditetapkan")}</div>
+          </div>
+        </div>
 
-      document.getElementById("principalSelectedSummary").innerHTML = `
-        <div class="metric-card">
-          <div class="metric-label">Status Perencanaan</div>
-          <div class="metric-value" style="font-size:1rem;">${escapeHtml(formatStatusLabel(rec.plan_status))} (Skor: ${escapeHtml(rec.plan_score || "-")})</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Status Pelaksanaan</div>
-          <div class="metric-value" style="font-size:1rem;">${escapeHtml(formatStatusLabel(rec.exec_status))} (Skor: ${escapeHtml(rec.exec_score || "-")})</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Status Evaluasi</div>
-          <div class="metric-value" style="font-size:1rem;">${escapeHtml(formatStatusLabel(rec.eval_status))} (Skor: ${escapeHtml(rec.eval_score || "-")})</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Nilai Akhir &amp; Predikat</div>
-          <div class="metric-value" style="font-size:1rem;">${escapeHtml(rec.final_score !== "" && rec.final_score !== undefined ? rec.final_score : "-")} (${escapeHtml(rec.predicate || "Belum Final")})</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Tahap</th>
+                <th style="width:46%;">Jawaban Pegawai Kontrak</th>
+                <th style="width:36%;">Skor &amp; Tanggapan Kepsek</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Perencanaan</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(stageBadgeInfo(rec.plan_status).label)}</span></td>
+                <td>
+                  <strong>Fokus:</strong> ${formatMultiline(rec.plan_q1_focus)}<br>
+                  <strong>Rencana &amp; Bukti:</strong> ${formatMultiline(rec.plan_q2_action_evidence)}<br>
+                  <strong>Target:</strong> ${formatMultiline(rec.plan_q3_target)}
+                </td>
+                <td>
+                  <strong>Skor:</strong> ${escapeHtml(rec.plan_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(rec.plan_feedback)}
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Pelaksanaan</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(stageBadgeInfo(rec.exec_status).label)}</span></td>
+                <td>
+                  <strong>Kesesuaian:</strong> ${formatMultiline(rec.exec_q1_alignment)}<br>
+                  <strong>Bukti:</strong> ${formatMultiline(rec.exec_q2_evidence_link)}<br>
+                  <strong>Penyesuaian:</strong> ${formatMultiline(rec.exec_q3_adjustment)}
+                </td>
+                <td>
+                  <strong>Skor:</strong> ${escapeHtml(rec.exec_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(rec.exec_feedback)}
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Evaluasi &amp; Tindak Lanjut</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(stageBadgeInfo(rec.eval_status).label)}</span></td>
+                <td>
+                  <strong>Capaian/Hasil:</strong> ${formatMultiline(rec.eval_q1_outcome)}<br>
+                  <strong>Kendala:</strong> ${formatMultiline(rec.eval_q2_obstacles)}<br>
+                  <strong>Tindak Lanjut:</strong> ${formatMultiline(rec.eval_q3_followup)}
+                </td>
+                <td>
+                  <strong>Skor:</strong> ${escapeHtml(rec.eval_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(rec.eval_feedback)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       `;
 
       document.getElementById("reviewFinalNotes").value = rec.final_notes || "";
-      updatePrincipalStagePreview();
-      document.getElementById("principalPrintArea").innerHTML = buildPrintableDocument(rec);
-    }
-
-    function updatePrincipalStagePreview() {
-      const records = STATE.dashboard.records || [];
-      const rec = records.find((r) => r.teacher_email === STATE.selectedTeacherEmail) || {};
-      const stage = document.getElementById("reviewStageSelect").value;
-      const preview = document.getElementById("principalStageAnswersPreview");
-
-      if (stage === "plan") {
-        document.getElementById("reviewFeedback").value = rec.plan_feedback || "";
-        if (rec.plan_score) document.getElementById("reviewScore").value = String(rec.plan_score);
-        preview.innerHTML = `
-          <strong>Jawaban Perencanaan (${escapeHtml(formatStatusLabel(rec.plan_status))}):</strong><br/>
-          1. Fokus: ${escapeHtml(rec.plan_q1_focus || "-")}<br/>
-          2. Rencana &amp; Bukti: ${escapeHtml(rec.plan_q2_action_evidence || "-")}<br/>
-          3. Target: ${escapeHtml(rec.plan_q3_target || "-")}
-        `;
-      } else if (stage === "exec") {
-        document.getElementById("reviewFeedback").value = rec.exec_feedback || "";
-        if (rec.exec_score) document.getElementById("reviewScore").value = String(rec.exec_score);
-        preview.innerHTML = `
-          <strong>Jawaban Pelaksanaan (${escapeHtml(formatStatusLabel(rec.exec_status))}):</strong><br/>
-          1. Kesesuaian Pelaksanaan: ${escapeHtml(rec.exec_q1_alignment || "-")}<br/>
-          2. Bukti Pelaksanaan: ${escapeHtml(rec.exec_q2_evidence_link || "-")}<br/>
-          3. Penyesuaian di Lapangan: ${escapeHtml(rec.exec_q3_adjustment || "-")}
-        `;
-      } else {
-        document.getElementById("reviewFeedback").value = rec.eval_feedback || "";
-        if (rec.eval_score) document.getElementById("reviewScore").value = String(rec.eval_score);
-        preview.innerHTML = `
-          <strong>Jawaban Evaluasi &amp; Tindak Lanjut (${escapeHtml(formatStatusLabel(rec.eval_status))}):</strong><br/>
-          1. Capaian/Hasil: ${escapeHtml(rec.eval_q1_outcome || "-")}<br/>
-          2. Kendala: ${escapeHtml(rec.eval_q2_obstacles || "-")}<br/>
-          3. Rencana Tindak Lanjut: ${escapeHtml(rec.eval_q3_followup || "-")}
-        `;
-      }
     }
 
     document.getElementById("principalReviewForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
+      if (!STATE.selectedTeacherEmail) {
+        showAlert("Pilih guru atau pegawai kontrak terlebih dahulu.", "warning");
+        return;
+      }
+
       const btn = document.getElementById("btnSaveReview");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
@@ -1537,6 +1673,7 @@
         const res = await callApi({
           action: "reviewStage",
           teacher_email: STATE.selectedTeacherEmail,
+          period: STATE.activePeriod,
           stage: document.getElementById("reviewStageSelect").value,
           score: Number(document.getElementById("reviewScore").value),
           feedback: document.getElementById("reviewFeedback").value.trim(),
@@ -1552,64 +1689,39 @@
           STATE.dashboard = res.dashboard;
           renderPrincipalDashboard();
         }
+        document.getElementById("reviewFeedback").value = "";
         showAlert(res.message, "success");
       } catch (err) {
         showAlert(err.message, "danger");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Simpan Tanggapan & Nilai Tahap";
+        btn.textContent = "Simpan Tanggapan & Setujui Tahap";
       }
     });
 
-    function renderResetRequests(requests) {
-      const tbody = document.getElementById("resetRequestsBody");
-      if (!requests || requests.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5">Tidak ada permintaan reset password yang menunggu.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = requests
-        .map((r) => {
-          const safeId = escapeHtml(r.request_id);
-          return `
-            <tr>
-              <td>${safeId}</td>
-              <td><strong>${escapeHtml(r.full_name || "-")}</strong><br/>${escapeHtml(r.email)}</td>
-              <td>${escapeHtml(r.notes || "-")}</td>
-              <td><input type="text" id="newPass_${safeId}" placeholder="Min. 6 karakter" /></td>
-              <td>
-                <button type="button" class="btn btn-primary" onclick="resolveResetPassword('${safeId}')">
-                  Tetapkan Password
-                </button>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    window.resolveResetPassword = async function (requestId) {
+    document.getElementById("btnUpdatePeriod").addEventListener("click", async () => {
       hideAlert();
-      const inputEl = document.getElementById("newPass_" + requestId);
-      const newPassword = inputEl ? inputEl.value.trim() : "";
-
-      if (newPassword.length < 6) {
-        showAlert("Password baru minimal 6 karakter.", "warning");
+      const inputEl = document.getElementById("activePeriodInput");
+      const newPeriod = inputEl ? inputEl.value.trim() : "";
+      if (!newPeriod) {
+        showAlert("Nama periode penilaian tidak boleh kosong.", "warning");
         return;
       }
+
+      const btn = document.getElementById("btnUpdatePeriod");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
 
       try {
         const res = await callApi({
-          action: "resolveReset",
-          request_id: requestId,
-          new_password: newPassword
+          action: "setActivePeriod",
+          period: newPeriod
         });
-
         if (!res.success) {
           showAlert(res.message, "warning");
           return;
         }
-
+        syncPeriodDisplay(res.active_period || newPeriod);
         const dash = await callApi({
           action: "getDashboard",
           email: STATE.user.email,
@@ -1622,15 +1734,74 @@
         showAlert(res.message, "success");
       } catch (err) {
         showAlert(err.message, "danger");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Periode Aktif";
       }
-    };
+    });
 
+    function renderResetRequestsTable() {
+      const tbody = document.getElementById("resetRequestsBody");
+      const list = (STATE.dashboard && STATE.dashboard.pending_resets) || [];
+      tbody.innerHTML = "";
+
+      if (list.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='5'>Belum ada permintaan reset password yang menunggu.</td></tr>";
+        return;
+      }
+
+      list.forEach((item) => {
+        const tr = document.createElement("tr");
+        const inputId = `newPass_${item.request_id}`;
+        tr.innerHTML = `
+          <td>${escapeHtml(item.request_id)}</td>
+          <td><strong>${escapeHtml(item.full_name)}</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(item.email)}</span></td>
+          <td>${escapeHtml(item.notes || "-")}</td>
+          <td><input type="text" id="${escapeHtml(inputId)}" placeholder="Password baru (min. 6)" style="min-width:150px;" /></td>
+          <td><button type="button" class="btn btn-primary" data-req-id="${escapeHtml(item.request_id)}" data-input-id="${escapeHtml(inputId)}">Reset</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("button[data-req-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const reqId = btn.getAttribute("data-req-id");
+          const inpId = btn.getAttribute("data-input-id");
+          const newPass = document.getElementById(inpId).value.trim();
+          if (newPass.length < 6) {
+            showAlert("Password baru minimal 6 karakter.", "warning");
+            return;
+          }
+          btn.disabled = true;
+          try {
+            const res = await callApi({
+              action: "resolveReset",
+              request_id: reqId,
+              new_password: newPass
+            });
+            if (!res.success) {
+              showAlert(res.message, "warning");
+              return;
+            }
+            await refreshDashboard();
+            showAlert(res.message, "success");
+          } catch (err) {
+            showAlert(err.message, "danger");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    // Cetak Berkas Resmi
     function buildPrintableDocument(rec) {
       const r = rec || {};
       const finalScoreDisplay =
         r.final_score !== "" && r.final_score !== undefined ? r.final_score : "-";
       const predicateDisplay = r.predicate || "Belum Ditetapkan";
       const empTypeDisplay = r.employee_type || "Guru / Pegawai Kontrak";
+      const periodDisplay = r.period || STATE.activePeriod || DEFAULT_PERIOD;
       const signer = getPrincipalIdentity();
 
       return `
@@ -1638,111 +1809,148 @@
           <div class="print-header">
             <p class="kop-instansi">${escapeHtml(SCHOOL_NAME)}</p>
             <h2>BERKAS RESMI PENGELOLAAN &amp; PENILAIAN KINERJA PEGAWAI KONTRAK</h2>
-            <p>Periode: ${escapeHtml(r.period || "Semester Ganjil 2026/2027")} &bull; Sistem oleh ${escapeHtml(DEVELOPER_NAME)}</p>
+            <p>Periode: ${escapeHtml(periodDisplay)} &bull; Sistem oleh ${escapeHtml(DEVELOPER_NAME)}</p>
           </div>
 
-          <p>
-            <strong>Nama Lengkap:</strong> ${escapeHtml(r.teacher_name || "-")}<br/>
-            <strong>Kategori Pegawai:</strong> ${escapeHtml(empTypeDisplay)}<br/>
-            <strong>Email:</strong> ${escapeHtml(r.teacher_email || "-")}<br/>
-            <strong>Mapel / Kelas / Unit / Jabatan:</strong> ${escapeHtml(r.subject_or_class || "-")}<br/>
-            <strong>Nilai Akhir:</strong> ${escapeHtml(finalScoreDisplay)} | <strong>Predikat:</strong> ${escapeHtml(predicateDisplay)}
-          </p>
+          <div class="print-meta">
+            <div><strong>Nama Lengkap:</strong> ${escapeHtml(r.teacher_name || "-")}</div>
+            <div><strong>Kategori Pegawai:</strong> ${escapeHtml(empTypeDisplay)}</div>
+            <div><strong>Email:</strong> ${escapeHtml(r.teacher_email || "-")}</div>
+            <div><strong>Mapel / Kelas / Unit / Jabatan:</strong> ${escapeHtml(r.subject_or_class || "-")}</div>
+            <div><strong>Nilai Akhir:</strong> ${escapeHtml(finalScoreDisplay)} | <strong>Predikat:</strong> ${escapeHtml(predicateDisplay)}</div>
+          </div>
 
-          <table>
+          <table class="print-table">
             <thead>
               <tr>
-                <th style="width:20%;">Tahap</th>
-                <th style="width:52%;">Ringkasan Jawaban Pegawai Kontrak</th>
-                <th style="width:28%;">Tanggapan &amp; Skor Kepsek</th>
+                <th style="width:18%;">Tahap</th>
+                <th style="width:46%;">Ringkasan Jawaban Pegawai Kontrak</th>
+                <th style="width:36%;">Tanggapan &amp; Skor Kepsek</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Perencanaan</strong><br/><span class="hint">Status: ${escapeHtml(formatStatusLabel(r.plan_status))}</span></td>
+                <td><strong>1. Perencanaan</strong><br><span style="font-size:8.5pt;">Status: ${escapeHtml(stageBadgeInfo(r.plan_status).label)}</span></td>
                 <td>
-                  <strong>Fokus:</strong> ${escapeHtml(r.plan_q1_focus || "-")}<br/>
-                  <strong>Rencana &amp; Bukti:</strong> ${escapeHtml(r.plan_q2_action_evidence || "-")}<br/>
-                  <strong>Target:</strong> ${escapeHtml(r.plan_q3_target || "-")}
+                  <strong>Fokus:</strong> ${formatMultiline(r.plan_q1_focus)}<br>
+                  <strong>Rencana &amp; Bukti:</strong> ${formatMultiline(r.plan_q2_action_evidence)}<br>
+                  <strong>Target:</strong> ${formatMultiline(r.plan_q3_target)}
                 </td>
                 <td>
-                  <strong>Skor:</strong> ${escapeHtml(r.plan_score || "-")} / 4<br/>
-                  <strong>Tanggapan:</strong> ${escapeHtml(r.plan_feedback || "-")}
-                </td>
-              </tr>
-              <tr>
-                <td><strong>2. Pelaksanaan</strong><br/><span class="hint">Status: ${escapeHtml(formatStatusLabel(r.exec_status))}</span></td>
-                <td>
-                  <strong>Kesesuaian:</strong> ${escapeHtml(r.exec_q1_alignment || "-")}<br/>
-                  <strong>Bukti:</strong> ${escapeHtml(r.exec_q2_evidence_link || "-")}<br/>
-                  <strong>Penyesuaian:</strong> ${escapeHtml(r.exec_q3_adjustment || "-")}
-                </td>
-                <td>
-                  <strong>Skor:</strong> ${escapeHtml(r.exec_score || "-")} / 4<br/>
-                  <strong>Tanggapan:</strong> ${escapeHtml(r.exec_feedback || "-")}
+                  <strong>Skor:</strong> ${escapeHtml(r.plan_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(r.plan_feedback)}
                 </td>
               </tr>
               <tr>
-                <td><strong>3. Evaluasi &amp; Tindak Lanjut</strong><br/><span class="hint">Status: ${escapeHtml(formatStatusLabel(r.eval_status))}</span></td>
+                <td><strong>2. Pelaksanaan</strong><br><span style="font-size:8.5pt;">Status: ${escapeHtml(stageBadgeInfo(r.exec_status).label)}</span></td>
                 <td>
-                  <strong>Capaian/Hasil:</strong> ${escapeHtml(r.eval_q1_outcome || "-")}<br/>
-                  <strong>Kendala:</strong> ${escapeHtml(r.eval_q2_obstacles || "-")}<br/>
-                  <strong>Tindak Lanjut:</strong> ${escapeHtml(r.eval_q3_followup || "-")}
+                  <strong>Kesesuaian:</strong> ${formatMultiline(r.exec_q1_alignment)}<br>
+                  <strong>Bukti:</strong> ${formatMultiline(r.exec_q2_evidence_link)}<br>
+                  <strong>Penyesuaian:</strong> ${formatMultiline(r.exec_q3_adjustment)}
                 </td>
                 <td>
-                  <strong>Skor:</strong> ${escapeHtml(r.eval_score || "-")} / 4<br/>
-                  <strong>Tanggapan:</strong> ${escapeHtml(r.eval_feedback || "-")}
+                  <strong>Skor:</strong> ${escapeHtml(r.exec_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(r.exec_feedback)}
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Evaluasi &amp; Tindak Lanjut</strong><br><span style="font-size:8.5pt;">Status: ${escapeHtml(stageBadgeInfo(r.eval_status).label)}</span></td>
+                <td>
+                  <strong>Capaian/Hasil:</strong> ${formatMultiline(r.eval_q1_outcome)}<br>
+                  <strong>Kendala:</strong> ${formatMultiline(r.eval_q2_obstacles)}<br>
+                  <strong>Tindak Lanjut:</strong> ${formatMultiline(r.eval_q3_followup)}
+                </td>
+                <td>
+                  <strong>Skor:</strong> ${escapeHtml(r.eval_score || "-")} / 4<br>
+                  <strong>Tanggapan:</strong> ${formatMultiline(r.eval_feedback)}
                 </td>
               </tr>
             </tbody>
           </table>
 
-          <p style="margin-top:14px;">
-            <strong>Catatan Penutup / Tindak Lanjut Kepala Sekolah:</strong><br/>
-            ${escapeHtml(r.final_notes || "-")}
-          </p>
+          <div class="print-meta">
+            <strong>Catatan Penutup / Tindak Lanjut Kepala Sekolah:</strong><br>
+            ${formatMultiline(r.final_notes || "-")}
+          </div>
 
-          <div class="sig-grid">
-            <div>
-              <div>Mengetahui,</div>
-              <div><strong>Kepala ${escapeHtml(SCHOOL_NAME)}</strong></div>
-              <div class="sig-space"></div>
-              <div class="sig-name">${escapeHtml(signer.name)}</div>
-              <div class="sig-nip">NIP. ${escapeHtml(signer.nip)}</div>
+          <div class="signature-grid">
+            <div class="signature-box">
+              <p class="sig-role">Mengetahui,</p>
+              <p class="sig-instansi">Kepala ${escapeHtml(SCHOOL_NAME)}</p>
+              <div class="sig-line"></div>
+              <p class="sig-name">${escapeHtml(signer.name)}</p>
+              <p class="sig-nip">NIP. ${escapeHtml(signer.nip)}</p>
             </div>
-            <div>
-              <div>Pegawai Kontrak yang Dinilai,</div>
-              <div><strong>${escapeHtml(empTypeDisplay)}</strong></div>
-              <div class="sig-space"></div>
-              <div class="sig-name">${escapeHtml(r.teacher_name || "Pegawai Kontrak")}</div>
-              <div class="sig-nip">${escapeHtml(r.subject_or_class || "")}</div>
+            <div class="signature-box">
+              <p class="sig-role">Pegawai Kontrak yang Dinilai,</p>
+              <p class="sig-instansi">${escapeHtml(empTypeDisplay)}</p>
+              <div class="sig-line"></div>
+              <p class="sig-name">${escapeHtml(r.teacher_name || "-")}</p>
+              <p class="sig-nip">${escapeHtml(r.subject_or_class || "")}</p>
             </div>
           </div>
         </div>
       `;
     }
 
-    (async function restoreSession() {
-      const saved = sessionStorage.getItem("kinerja_sdn17_session");
-      if (!saved) return;
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.user && parsed.user.email) {
-          STATE.user = parsed.user;
-          const res = await callApi({
-            action: "getDashboard",
-            email: STATE.user.email,
-            role: STATE.user.role
-          });
-          if (res.success) {
-            STATE.dashboard = res.data;
-            renderSession();
-          }
-        }
-      } catch (e) {
-        sessionStorage.removeItem("kinerja_sdn17_session");
+    function triggerPrintWithRecord(rec) {
+      if (!rec) {
+        showAlert("Belum ada data kinerja untuk dicetak.", "warning");
+        return;
       }
-    })();
+      document.getElementById("printableArea").innerHTML = buildPrintableDocument(rec);
+      window.print();
+    }
+
+    document.getElementById("btnPrintDoc").addEventListener("click", () => {
+      if (!STATE.user) return;
+      if (STATE.user.role === "principal") {
+        triggerPrintWithRecord(getSelectedPrincipalRecord());
+      } else {
+        triggerPrintWithRecord(STATE.dashboard && STATE.dashboard.record);
+      }
+    });
+
+    document.getElementById("btnPrintSelected").addEventListener("click", () => {
+      triggerPrintWithRecord(getSelectedPrincipalRecord());
+    });
+
+    async function refreshDashboard() {
+      if (!STATE.user) return;
+      const res = await callApi({
+        action: "getDashboard",
+        email: STATE.user.email,
+        role: STATE.user.role
+      });
+      if (res.success) {
+        STATE.dashboard = res.data;
+        if (res.data && res.data.active_period) {
+          syncPeriodDisplay(res.data.active_period);
+        }
+        renderDashboard();
+      }
+    }
+
+    document.getElementById("btnRefreshData").addEventListener("click", async () => {
+      hideAlert();
+      try {
+        await refreshDashboard();
+        showAlert("Data berhasil diperbarui dari Google Sheets.", "info");
+      } catch (err) {
+        showAlert(err.message, "danger");
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      STATE.user = null;
+      STATE.dashboard = null;
+      STATE.selectedTeacherEmail = "";
+      document.getElementById("sessionBar").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      switchAuthTab("login");
+      showAlert("Anda telah keluar dari aplikasi.", "info");
+    });
   </script>
 </body>
 </html>
