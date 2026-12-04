@@ -655,6 +655,26 @@
         margin: 2px 0 0;
         font-size: 9.5pt;
       }
+
+      .sig-place-date {
+        margin: 0 0 2px;
+        font-size: 10pt;
+        font-weight: 500;
+        color: #0f172a;
+      }
+
+      .print-sign-date-center {
+        text-align: center;
+        margin: 18px 0 6px;
+        font-size: 10pt;
+        font-weight: 500;
+        color: #0f172a;
+        page-break-inside: avoid;
+      }
+
+      .print-sign-date-center + .signature-grid {
+        margin-top: 8px;
+      }
     }
   </style>
 </head>
@@ -1778,6 +1798,17 @@
     }
 
     // Cetak Berkas Resmi
+    function formatIndonesianDate(dateObj = new Date()) {
+      const months = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const d = dateObj.getDate();
+      const m = months[dateObj.getMonth()] || "";
+      const y = dateObj.getFullYear();
+      return `${d} ${m} ${y}`;
+    }
+
     function buildPrintableDocument(rec) {
       const r = rec || {};
       const finalScoreDisplay =
@@ -1786,6 +1817,7 @@
       const empTypeDisplay = r.employee_type || "Guru / Pegawai Kontrak";
       const periodDisplay = r.period || STATE.activePeriod || DEFAULT_PERIOD;
       const signer = getPrincipalIdentity();
+      const signPlaceDate = `Denpasar, ${formatIndonesianDate()}`;
 
       return `
         <div class="print-sheet">
@@ -1855,6 +1887,8 @@
             <strong>Catatan Penutup / Tindak Lanjut Kepala Sekolah:</strong><br>
             ${formatMultiline(r.final_notes || "-")}
           </div>
+
+          <div class="print-sign-date-center">${escapeHtml(signPlaceDate)}</div>
 
           <div class="signature-grid">
             <div class="signature-box">
